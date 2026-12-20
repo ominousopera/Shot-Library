@@ -1,0 +1,28 @@
+# Your films, the library and your own settings stay on your Mac
+/films/
+/data/
+/films.csv
+/films.csv.tmp
+/settings.local.toml
+/.settings.local.toml.tmp
+/Launchers/
+
+# Python and Node
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Claude Code
+.claude/settings.local.json
+.claude/worktrees/
+
+# macOS
+.DS_Store

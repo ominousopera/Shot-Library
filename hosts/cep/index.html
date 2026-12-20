@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shot Library</title>
+  <style>
+    html, body { margin: 0; background-color: #232323; color: #d6d6d6;
+      font-family: -apple-system, "Helvetica Neue", sans-serif; font-size: 12px; line-height: 1.45; }
+    body { padding: 10px; }
+    .title { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+    .pill.good { background-color: rgba(79, 180, 119, 0.18); color: #4fb477; }
+    .pill.bad { background-color: rgba(224, 96, 79, 0.18); color: #e0604f; }
+    .pill.wait { background-color: rgba(216, 169, 67, 0.18); color: #d8a943; }
+    #detail, #last { margin: 6px 0 0; color: #8a8a8a; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="title">Shot Library</div>
+  <span id="status" class="pill wait">Starting…</span>
+  <div id="detail"></div>
+  <div id="last"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

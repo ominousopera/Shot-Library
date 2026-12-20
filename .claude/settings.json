@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(~/Library/Application Support/ShotLibraryBridge/config.json)",
+      "Read(//**/service.key)",
+      "Read(//**/user.db)",
+      "Read(//**/vimeo-cookie.txt)",
+      "Read(~/.ssh/**)",
+      "Read(~/Library/Keychains/**)",
+      "Read(//**/.env)",
+      "Read(//**/.env.*)",
+      "Bash(sudo *)",
+      "Bash(diskutil *)",
+      "Bash(curl *)",
+      "Bash(wget *)"
+    ]
+  }
+}

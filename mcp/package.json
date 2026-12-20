@@ -1,0 +1,16 @@
+{
+  "name": "shot-library-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local MCP bridge that lets Claude search the Shot Library, gather collections and download shots.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node installer/setup.mjs",
+    "doctor": "node installer/doctor.mjs",
+    "uninstall": "node installer/setup.mjs --uninstall"
+  }
+}

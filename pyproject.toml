@@ -1,0 +1,38 @@
+[project]
+name = "shot-library"
+version = "1.0.0"
+description = "Shot Library: cuts films into shots and finds them by meaning"
+requires-python = ">=3.13,<3.14"
+license = "GPL-3.0-or-later"
+dependencies = []
+
+[dependency-groups]
+pipeline = [
+    "scenedetect==0.7.4",
+    "opencv-python==5.1.0.95",
+    "numpy==2.5.5",
+    "torch==2.15.0",
+    "transformers==5.24.1",
+    "pillow==13.0.0",
+    "onnx==1.23.2",
+    "pyobjc-framework-vision==13.1",
+    "mlx-vlm==0.8.4",
+]
+server = [
+    "fastapi==0.166.0",
+    "uvicorn==0.56.0",
+    "numpy==2.5.5",
+    "pillow==13.0.0",
+    "onnxruntime==1.32.0",
+]
+
+[tool.uv]
+package = false
+default-groups = ["pipeline", "server"]
+python-downloads = "never"
+python-preference = "only-system"
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+exclude-newer = "7 days"
+required-version = ">=0.14.0"

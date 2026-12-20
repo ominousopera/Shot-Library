@@ -1,0 +1,360 @@
+# Shared settings of Shot Library. Don't edit this file: put your own values in
+# settings.local.toml, which is read on top of it.
+
+films_dir = "films"
+
+data_dir = "data"
+
+films_csv = "films.csv"
+
+[model]
+name = "siglip2-so400m-256"
+
+[model.siglip2-so400m-256.dialog]
+learned = "rules/filters/learned-so400m/dialog.npz"
+
+[model.siglip2-so400m-256.defect]
+model = "rules/defect/model-hard-so400m.json"
+
+[model.siglip2-so400m-256.attrs]
+interior = { learned = "rules/filters/learned-so400m/interior.npz" }
+crowd = { threshold = 0.0098 }
+portrait = { threshold = 0.0195 }
+night = { threshold = 0.0226 }
+aerial = { threshold = 0.0106 }
+text = { learned = "rules/filters/learned-so400m/text.npz" }
+wide = { learned = "rules/filters/learned-so400m/wide.npz" }
+close = { learned = "rules/filters/learned-so400m/close.npz" }
+nopeople = { learned = "rules/filters/learned-so400m/nopeople.npz" }
+day = { learned = "rules/filters/learned-so400m/day.npz" }
+screen = { threshold = 0.0349 }
+
+[detector]
+method = "adaptive"
+adaptive_threshold = 3.0
+min_content_val = 20.0
+strong_ratio = 2.0
+strong_content_val = 40.0
+window_width = 2
+luma_only = "auto"
+min_shot_seconds = 0.25
+
+transnet = true
+transnet_threshold = 0.5
+transition_min_frames = 5
+
+[recut]
+split_sem = 0.86
+split_local = 0.80
+blend_sem = 0.90
+merge_sem = 0.88
+merge_res = 0.30
+search_seconds = 1.5
+margin_frames = 3
+fallback_seconds = 0.75
+chop_sim = 0.97
+chop_short = 0.5
+
+[repair]
+joins = true
+dissolves = true
+edges = true
+
+[dialog]
+learned = "rules/filters/learned/dialog.npz"
+skip_kinds = ["visual"]
+
+[server]
+port = 8700
+
+[updates]
+check = true
+
+[search]
+ru_glossary = true
+more_weight = 0.1
+less_weight = 0.05
+
+[export]
+margin = false
+margin_seconds = 1.0
+max_seconds = 300
+cache_gb = 20
+max_jobs = 2
+crf = 17
+preset = "fast"
+
+[order]
+mix_window = 12
+mix_cap = 3
+mix_margin = 0.005
+head_places = 10
+head_cap = 2
+head_margin = 0.0145
+prefer_weight = 0.008
+titles_default = true
+titles_weight = 0.004
+short_seconds = 0.5
+short_weight = 0.04
+jump_threshold = 30
+jump_weight = 0.01
+defect_weight = 0.04
+dark_level = 12
+dark_share = 0.9
+dark_share_full = 0.95
+dark_weight = 0.04
+flat_level = 4.3
+flat_weight = 0.04
+dup_level = 0.95
+dup_gap = 12
+caption_weight = 0.015
+
+[defect]
+model = "rules/defect/model-hard.json"
+
+[attrs]
+
+[attrs.interior]
+name = "Interior"
+kind = "filter"
+learned = "rules/filters/learned/interior.npz"
+pos = [
+    "an indoor scene",
+    "the interior of a room",
+    "inside an office",
+    "inside a factory building",
+    "inside a house",
+]
+neg = [
+    "an outdoor scene",
+    "a street outdoors",
+    "a landscape",
+    "the exterior of a building",
+    "the sky",
+]
+
+[attrs.crowd]
+name = "Crowd"
+kind = "filter"
+threshold = 0.0143
+pos = [
+    "a crowd of people",
+    "a large crowd in the street",
+    "hundreds of people",
+    "a packed audience",
+]
+neg = [
+    "one person alone",
+    "two people",
+    "a scene with no people",
+    "an empty street",
+    "a few people in a room",
+]
+
+[attrs.portrait]
+name = "Face close-up"
+kind = "filter"
+threshold = 0.0155
+pos = [
+    "a close-up portrait of a face",
+    "a face filling the frame",
+    "a head and shoulders portrait of a person",
+]
+neg = [
+    "a wide shot",
+    "a full-body shot of a person",
+    "a group of people",
+    "a close-up of hands",
+    "a close-up of an object",
+    "a landscape",
+    "a crowd",
+]
+
+[attrs.night]
+name = "Night"
+kind = "prefer"
+threshold = 0.0234
+pos = [
+    "a scene at night",
+    "a city at night with lights",
+    "the night sky",
+    "a dark street at night",
+]
+neg = [
+    "a scene in daylight",
+    "a sunny day",
+    "daytime outdoors",
+    "a bright interior room",
+    "an office interior",
+]
+
+[attrs.aerial]
+name = "Aerial"
+kind = "prefer"
+threshold = 0.0097
+pos = [
+    "an aerial view from an airplane",
+    "aerial photography looking down at the ground",
+    "a bird's-eye view of a city from above",
+    "a view from high above",
+]
+neg = [
+    "a view from ground level",
+    "a street-level shot",
+    "a shot inside a room",
+    "a close-up shot",
+    "a view looking up at tall buildings from the street",
+]
+
+[attrs.text]
+name = "Text or graphics"
+kind = "filter"
+learned = "rules/filters/learned/text.npz"
+pos = [
+    "text on the screen",
+    "a title card with words",
+    "a sign with large letters",
+    "a screen full of numbers and text",
+    "a newspaper headline",
+    "a chart or graph",
+    "subtitles at the bottom of the frame",
+]
+neg = [
+    "a scene without any text",
+    "a landscape",
+    "a face",
+    "people",
+    "a building",
+    "machines",
+]
+
+[attrs.wide]
+name = "Wide shot"
+kind = "prefer"
+learned = "rules/filters/learned/wide.npz"
+pos = [
+    "a wide shot",
+    "an extreme long shot of a landscape",
+    "a wide shot of a city skyline",
+    "a wide establishing shot of a building",
+    "a panoramic view",
+    "an aerial view",
+]
+neg = [
+    "a close-up shot",
+    "a close-up of a face",
+    "a medium shot of a person",
+    "a close-up of an object",
+    "two people talking, medium shot",
+]
+
+[attrs.close]
+name = "Close-up"
+kind = "prefer"
+learned = "rules/filters/learned/close.npz"
+pos = [
+    "a close-up shot",
+    "an extreme close-up of a face",
+    "a close-up of hands",
+    "a close-up of an object, macro detail",
+]
+neg = [
+    "a wide shot",
+    "a long shot of a landscape",
+    "an aerial view",
+    "a medium shot of people in a room",
+    "a wide shot of a street with buildings",
+    "a full-body shot of people",
+]
+
+[attrs.nopeople]
+name = "No people"
+kind = "filter"
+learned = "rules/filters/learned/nopeople.npz"
+pos = [
+    "a scene with no people",
+    "an empty landscape with no people",
+    "an empty street with no people",
+    "machines and objects, nobody in the frame",
+    "buildings, no people visible",
+]
+neg = [
+    "a person",
+    "people",
+    "a crowd of people",
+    "a face",
+    "a man",
+    "a woman",
+    "hands of a person",
+]
+
+[attrs.day]
+name = "Day exterior"
+kind = "filter"
+learned = "rules/filters/learned/day.npz"
+pos = [
+    "a scene in daylight outdoors",
+    "a sunny day outside",
+    "daytime outdoors",
+    "a landscape in daylight",
+]
+neg = [
+    "a scene at night",
+    "a city at night with lights",
+    "an indoor scene",
+    "the interior of a room",
+    "a dark room",
+]
+
+[attrs.screen]
+name = "Screen in shot"
+kind = "prefer"
+threshold = 0.0252
+pos = [
+    "a computer screen",
+    "a television screen",
+    "a monitor displaying data",
+    "a wall of screens",
+]
+neg = [
+    "a landscape",
+    "a street",
+    "a face",
+    "a room without screens",
+    "a building",
+    "people talking",
+]
+
+[archive]
+enabled = true
+
+[ia]
+enabled = true
+
+[commons]
+enabled = true
+
+[nasa]
+enabled = true
+
+[youtube]
+bridge = true
+
+[downloader]
+enabled = true
+max_jobs = 2
+max_minutes = 120
+max_gb = 50
+stall_seconds = 300
+check_updates = true
+auto_update = false
+ytdlp = ""
+
+[music]
+enabled = true
+folders = ["~/Music"]
+
+[storyboard]
+studio = ""
+logo = ""
+font = ""

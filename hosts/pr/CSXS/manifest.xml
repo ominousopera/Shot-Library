@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- The Shot Library panel for Premiere Pro. The bundle id is the install identity: tools/hosts.py installs the panel
+     into ~/Library/Application Support/Adobe/CEP/extensions/<bundle id>. The panel is unsigned, so Premiere Pro loads
+     it only with PlayerDebugMode on for its CSXS version (GUIDE.md, "The AE and PR buttons"). The host
+     range starts at Premiere Pro 25.0 (2025), the first on CSXS 12, the version tools/hosts.py turns PlayerDebugMode
+     on for. Node is on for the panel's own connection to the service (js/main.js). -->
+<ExtensionManifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   ExtensionBundleId="local.shotlibrary.pr"
+                   ExtensionBundleVersion="1.0.0"
+                   ExtensionBundleName="Shot Library"
+                   Version="7.0">
+  <ExtensionList>
+    <Extension Id="local.shotlibrary.pr.panel" Version="1.0.0"/>
+  </ExtensionList>
+  <ExecutionEnvironment>
+    <HostList>
+      <Host Name="PPRO" Version="[25.0,99.9]"/>
+    </HostList>
+    <LocaleList>
+      <Locale Code="All"/>
+    </LocaleList>
+    <RequiredRuntimeList>
+      <RequiredRuntime Name="CSXS" Version="9.0"/>
+    </RequiredRuntimeList>
+  </ExecutionEnvironment>
+  <DispatchInfoList>
+    <Extension Id="local.shotlibrary.pr.panel">
+      <DispatchInfo>
+        <Resources>
+          <MainPath>./index.html</MainPath>
+          <CEFCommandLine>
+            <Parameter>--enable-nodejs</Parameter>
+            <Parameter>--mixed-context</Parameter>
+          </CEFCommandLine>
+        </Resources>
+        <Lifecycle>
+          <AutoVisible>true</AutoVisible>
+        </Lifecycle>
+        <UI>
+          <Type>Panel</Type>
+          <Menu>Shot Library</Menu>
+          <Geometry>
+            <Size>
+              <Height>120</Height>
+              <Width>260</Width>
+            </Size>
+            <MinSize>
+              <Height>60</Height>
+              <Width>180</Width>
+            </MinSize>
+          </Geometry>
+        </UI>
+      </DispatchInfo>
+    </Extension>
+  </DispatchInfoList>
+</ExtensionManifest>

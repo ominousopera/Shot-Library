@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Shot Library launcher icon. Rebuild the .icns with tools/icons/build.sh after changing this file. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E1E1E"/>
+      <stop offset="1" stop-color="#0A0A0A"/>
+    </linearGradient>
+  </defs>
+  <!-- macOS icon grid: 824 px tile with a 100 px margin on a 1024 px canvas -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#tile)"/>
+  <rect x="102" y="102" width="820" height="820" rx="183" fill="none" stroke="#2B2B2B" stroke-width="4"/>
+  <!-- the Shot Library mark, as in web/favicon.svg -->
+  <g transform="translate(312 312) scale(5.2632)">
+    <rect y="24" width="20" height="40" rx="3" fill="#FFFFFF"/>
+    <rect x="28" y="12" width="20" height="40" rx="3" fill="#FF4200"/>
+    <rect x="56" y="24" width="20" height="40" rx="3" fill="#FFFFFF"/>
+  </g>
+</svg>

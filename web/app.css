@@ -1,0 +1,917 @@
+/* Shot Library styles. All colors and sizes are set in :root. */
+
+/* Geist Mono ships with the project, so the interface looks the same for editors who don't have this font. */
+@font-face { font-family: "Geist Mono"; font-weight: 400; font-style: normal; font-display: swap;
+  src: local("Geist Mono Regular"), local("GeistMono-Regular"), url("fonts/GeistMono-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Geist Mono"; font-weight: 500; font-style: normal; font-display: swap;
+  src: local("Geist Mono Medium"), local("GeistMono-Medium"), url("fonts/GeistMono-Medium.ttf") format("truetype"); }
+
+:root {
+  /* colors: a neutral scale and one accent */
+  --bg: #0A0A0A;            /* background */
+  --surface: #141414;       /* panels */
+  --raised: #1E1E1E;        /* raised panels, pressed buttons */
+  --line: #2B2B2B;          /* borders */
+  --muted: #8C8C8C;         /* muted text */
+  --text: #C6C6C6;          /* body text */
+  --light: #EDEDED;         /* light marks and buttons */
+  --strong: #FFFFFF;        /* headline text */
+  --accent: #FF4200;        /* status dot and main button ("Download shot", "Download collection") */
+  --on-accent: #0A0A0A;
+  --frame-bg: #000000;      /* backdrop under the frame */
+  --veil: rgba(10, 10, 10, 0.82);
+  --scheme: dark;
+
+  /* font and sizes: 20, 16, 15, 14, 13, 10 */
+  --font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --fs-20: 20px; --fs-16: 16px; --fs-15: 15px; --fs-14: 14px; --fs-13: 13px; --fs-10: 10px;
+  --track: -0.03em;
+
+  /* shapes and spacing */
+  --pill-h: 39px;
+  --field-h: 44px;
+  --round: 999px;
+  --gap: 12px;              /* gap between frames */
+  --gap-row: 12px;           /* one quiet line with the film title under the frame: rows stay dense */
+  --pad: 24px;              /* page margins */
+  --side-w: 380px;          /* right column of the shot page */
+  --strip-h: 72px;          /* frame height in the film strip */
+  --max-w: 1920px;
+  --cols: 5;                /* shot grid */
+  --film-cols: 3;           /* film gallery */
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: var(--scheme); }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body { font: var(--fs-16)/1.45 var(--font); letter-spacing: var(--track); min-height: 100vh;
+  display: flex; flex-direction: column; font-variant-numeric: tabular-nums; }
+main { flex: 1; width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad) 40px; }
+a { color: inherit; }
+button, input { font: inherit; letter-spacing: inherit; color: inherit; }
+[hidden] { display: none !important; }
+h1 { font: 500 var(--fs-20)/1.25 var(--font); color: var(--strong); margin: 0; letter-spacing: var(--track); }
+.faint { color: var(--muted); }
+.label { font-size: var(--fs-13); text-transform: uppercase; color: var(--muted); font-weight: normal; }
+/* Heading of a script beat above the collection's shots (the item caption): full grid width. */
+.b-part { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(--line); color: var(--strong);
+  font-size: var(--fs-15); overflow-wrap: anywhere; }
+.b-part:first-child { padding-top: 0; border-top: 0; }
+.b-part-end { padding-top: 0; }
+:focus-visible { outline: 1px solid var(--strong); outline-offset: 2px; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* --- header ------------------------------------------------------------------------------ */
+.top { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 20px var(--pad); }
+.nav { display: flex; gap: 28px; font-size: var(--fs-14); text-transform: uppercase; }
+.nav a { text-decoration: none; color: var(--muted); white-space: nowrap; }
+.nav a .no { margin-right: 4px; }
+.nav a:hover { color: var(--text); }
+.nav a[aria-current] { color: var(--strong); }
+
+.seg { display: inline-flex; height: var(--pill-h); padding: 3px; border: 1px solid var(--line);
+  border-radius: var(--round); background: var(--surface); }
+.seg button { border: 0; background: none; color: var(--muted); padding: 0 14px; border-radius: var(--round);
+  cursor: pointer; font-size: var(--fs-13); text-transform: uppercase; }
+.seg button:hover { color: var(--text); }
+.seg button[aria-pressed="true"] { background: var(--raised); color: var(--strong); }
+
+/* --- buttons -------------------------------------------------------------------------------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--pill-h);
+  padding: 0 20px; border-radius: var(--round); border: 1px solid var(--line); background: var(--raised);
+  color: var(--strong); font-size: var(--fs-14); text-transform: uppercase; text-decoration: none; cursor: pointer;
+  white-space: nowrap; }
+.btn:hover:not(:disabled) { background: var(--line); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn-quiet { background: none; color: var(--text); }
+.btn-quiet:hover:not(:disabled) { background: var(--surface); }
+.btn-main { width: 100%; background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 500; }
+.btn-main:hover:not(:disabled) { background: var(--accent); filter: brightness(1.08); }
+.btn-small { height: 28px; padding: 0 12px; font-size: var(--fs-10); }
+.link-btn { background: none; border: 0; padding: 0; color: var(--muted); cursor: pointer;
+  font-size: var(--fs-13); text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; }
+.link-btn:hover { color: var(--strong); }
+.icon-btn { position: relative; width: var(--pill-h); height: var(--pill-h); flex: none; display: grid; place-items: center;
+  background: none; border: 0; border-radius: var(--round); color: var(--muted); cursor: pointer; }
+.icon-btn:hover, .icon-btn[aria-expanded="true"], .icon-btn[aria-current] { color: var(--strong); background: var(--raised); }
+.icon-btn:disabled { opacity: .35; cursor: default; background: none; }
+.icon-btn svg { width: 16px; height: 16px; }
+.icon-btn.small { width: 30px; height: 30px; }
+.badge { position: absolute; top: 2px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: var(--round); background: var(--strong); color: var(--bg); font-size: var(--fs-10); line-height: 16px; }
+
+/* --- settings ------------------------------------------------------------------------------- */
+.set-rows { max-width: 880px; border-top: 1px solid var(--line); }
+.set-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px 32px; padding: 20px 0;
+  border-bottom: 1px solid var(--line); }
+.set-row h2 { margin: 0; font: 500 var(--fs-16)/1.35 var(--font); color: var(--strong); }
+.set-row p { margin: 4px 0 0; font-size: var(--fs-14); text-wrap: pretty; }
+.set-row .btn { min-width: 128px; }
+#set-setup p { white-space: pre-line; overflow-wrap: anywhere; }
+/* A row with nothing to do: the title and the state side by side */
+.set-row.quiet { padding: 12px 0; }
+.set-row.quiet .set-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 24px; }
+.set-row.quiet h2 { flex: 0 0 180px; font-size: var(--fs-14); }
+.set-row.quiet .faint { flex: 1 1 300px; margin: 0; }
+.set-row.quiet .btn { min-width: 0; height: 28px; padding: 0 14px; font-size: var(--fs-13); }
+.set-new { grid-column: 1 / -1; font-size: var(--fs-14); color: var(--text); }
+.set-new b { font-weight: 500; color: var(--strong); }
+.set-new ul { margin: 6px 0 0; padding-left: 18px; max-width: 70ch; }
+.set-new li + li { margin-top: 4px; }
+#nav-settings.has-new::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 6px;
+  border-radius: 50%; background: var(--accent); vertical-align: 2px; }
+.set-note { grid-column: 1 / -1; white-space: pre-line; overflow-wrap: anywhere; color: var(--text); }
+.set-gone { max-width: 640px; }
+.set-ask { grid-column: 1 / -1; }
+.set-log { grid-column: 1 / -1; font-size: var(--fs-13); color: var(--muted); }
+.set-log summary { cursor: pointer; }
+.set-log pre { max-height: 260px; overflow: auto; margin: 8px 0 0; padding: 12px; background: var(--surface);
+  border: 1px solid var(--line); color: var(--text); white-space: pre-wrap; font: var(--fs-13)/1.45 var(--font); }
+@media (min-width: 700px) { .set-row.quiet .set-note { padding-left: 204px; } }
+
+/* --- search --------------------------------------------------------------------------------- */
+/* The search box spans the grid, right under the header; the result count sits on the right in the same row,
+   so there is no separate band between the box and the grid. A wide pill ("Similar to") moves
+   to a row of its own. */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 16px; }
+.search { position: relative; flex: 1 1 560px; min-width: 0; margin: 0; }
+.field { display: flex; align-items: center; gap: 4px; height: var(--field-h); padding: 0 4px 0 20px;
+  border: 1px solid var(--line); border-radius: var(--round); background: var(--surface); }
+.field:focus-within { border-color: var(--muted); }
+.field > .icon { width: 16px; height: 16px; color: var(--muted); flex: none; }
+#q, #m-q { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: none; color: var(--strong);
+  font-size: var(--fs-16); padding: 0 8px; }
+#q::placeholder, #m-q::placeholder { color: var(--muted); }
+#q::-webkit-search-cancel-button, #m-q::-webkit-search-cancel-button { filter: grayscale(1) brightness(.7); }
+
+/* The "Themes" button in the search box */
+.field-btn { flex: none; height: 32px; padding: 0 14px; border-radius: var(--round); border: 1px solid var(--line);
+  background: none; color: var(--muted); cursor: pointer; font-size: var(--fs-13); text-transform: uppercase; }
+.field-btn:hover, .field-btn[aria-expanded="true"] { color: var(--strong); background: var(--raised); }
+
+/* The filters panel and themes drop down under their buttons, at the right edge of the search box, like a menu.
+   Themes are wider than filters (there are about a hundred), and the long list scrolls inside the panel. */
+.filters, .themes, .hidden-panel { position: absolute; z-index: 20; top: calc(100% + 8px);
+  background: var(--surface); border: 1px solid var(--line); padding: 20px; font-size: var(--fs-14);
+  max-height: calc(100vh - 170px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.filters { right: 0; width: min(620px, calc(100vw - 2 * var(--pad))); }
+.themes { right: 0; width: min(760px, calc(100vw - 2 * var(--pad))); }
+/* Hidden shots: as wide as the themes, three cards a row. The heading with Done stays put and the shots scroll
+   under it; at the end of the list the wheel doesn't go on to scroll the page away from under the window. */
+.hidden-panel { right: 0; width: min(760px, calc(100vw - 2 * var(--pad))); display: flex; flex-direction: column;
+  overflow: hidden; }
+.h-head { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.h-head #h-close { margin-left: auto; }
+.h-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-top: 16px; scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent; }
+.h-grid { --cols: 3; }
+.h-body .orphans { margin-top: 24px; }
+.f-body { display: grid; gap: 14px; }
+.f-row { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 12px; }
+.f-label { color: var(--muted); font-size: var(--fs-13); text-transform: uppercase; }
+.f-ctl { min-width: 0; }
+.f-checks { display: grid; gap: 10px; padding: 14px 0 0; border-top: 1px solid var(--line); }
+.f-films { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; max-height: 244px; overflow-y: auto; padding-right: 6px;
+  scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.f-films label, .check { display: flex; align-items: center; gap: 10px; cursor: pointer; color: var(--text); }
+.f-films label { min-width: 0; }
+.f-films label .f-only { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: none;
+  border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.f-films label .f-only:hover, .f-films label .f-only:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.f-films label:hover, .check:hover, .f-films label:has(input:checked) { color: var(--strong); }
+.f-films .y { flex: none; color: var(--muted); font-size: var(--fs-13); }
+/* A folder of films: its check box takes the whole folder in or out, the rest of the line opens the list. */
+.f-folder > summary { display: flex; align-items: center; gap: 10px; cursor: pointer; color: var(--strong); list-style: none; }
+.f-folder > summary::-webkit-details-marker { display: none; }
+.f-folder > summary .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.f-folder > summary .name::after { content: " +"; color: var(--muted); }
+.f-folder[open] > summary .name::after { content: " −"; }
+.f-folder.off > summary, .f-folder.off label { color: var(--muted); }
+.f-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 8px 0 8px 24px; }
+/* Our own check box, not the system one: in Safari the system one is rounded and larger, in Chrome it differs.
+   Checked shows a square inside the frame, partly checked (a folder with some films left out) a dash. */
+input[type="checkbox"] { -webkit-appearance: none; appearance: none; margin: 0; width: 14px; height: 14px; flex: none;
+  border: 1px solid var(--muted); border-radius: 0; background: none; cursor: pointer; }
+input[type="checkbox"]:hover { border-color: var(--strong); }
+input[type="checkbox"]:checked { border-color: var(--light);
+  background: linear-gradient(var(--light), var(--light)) center / 8px 8px no-repeat; }
+input[type="checkbox"]:indeterminate { border-color: var(--light);
+  background: linear-gradient(var(--light), var(--light)) center / 8px 2px no-repeat; }
+input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
+.togs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tog { height: 30px; padding: 0 12px; border-radius: var(--round); border: 1px solid var(--line); background: none;
+  color: var(--text); cursor: pointer; font-size: var(--fs-13); white-space: nowrap; }
+.tog:hover { color: var(--strong); border-color: var(--muted); }
+.tog[aria-pressed="true"] { background: var(--light); color: var(--bg); border-color: var(--light); }
+/* Era on screen: two sliders on one track */
+.era { display: flex; align-items: center; gap: 14px; }
+.dual { --a: 0%; --b: 100%; position: relative; flex: 1; min-width: 0; height: 30px; }
+.dual::before, .dual-fill { content: ""; position: absolute; top: 14px; height: 2px; border-radius: 1px; }
+.dual::before { left: 0; right: 0; background: var(--line); }
+.dual-fill { left: var(--a); right: calc(100% - var(--b)); background: var(--light); }
+.dual input { position: absolute; inset: 0; width: 100%; height: 30px; margin: 0; background: none;
+  -webkit-appearance: none; appearance: none; pointer-events: none; }
+.dual input::-webkit-slider-runnable-track { background: none; height: 30px; }
+.dual input::-moz-range-track { background: none; }
+.dual input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; pointer-events: auto; cursor: pointer;
+  width: 16px; height: 16px; margin-top: 7px; border-radius: 50%; background: var(--strong); border: 0; }
+.dual input::-moz-range-thumb { pointer-events: auto; cursor: pointer; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--strong); border: 0; }
+.dual input:focus-visible { outline: none; }
+.dual input:focus-visible::-webkit-slider-thumb { outline: 1px solid var(--strong); outline-offset: 3px; }
+.dual input:focus-visible::-moz-range-thumb { outline: 1px solid var(--strong); outline-offset: 3px; }
+.f-val { flex: none; min-width: 11ch; text-align: right; color: var(--strong); font-size: var(--fs-13); }
+.f-more { border-top: 1px solid var(--line); padding-top: 12px; }
+.f-more > summary { cursor: pointer; color: var(--text); font-size: var(--fs-13); text-transform: uppercase;
+  list-style: none; display: flex; align-items: center; gap: 8px; }
+.f-more > summary::-webkit-details-marker { display: none; }
+.f-more > summary::before { content: "+"; width: 12px; color: var(--muted); }
+.f-more[open] > summary::before { content: "−"; }
+.f-more > summary:hover { color: var(--strong); }
+.f-more[open] { display: grid; gap: 14px; }
+.f-more .f-row { align-items: start; }
+.f-more .f-row .f-label { padding-top: 6px; }
+.f-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px;
+  padding-top: 16px; border-top: 1px solid var(--line); }
+.themes .lead { text-align: left; margin-bottom: 16px; }
+.t-group { margin-bottom: 18px; }
+.t-group .label { margin-bottom: 8px; }
+.themes .t-chips, .home-themes .t-chips { justify-content: flex-start; gap: 6px; }
+/* Themes on the home page without films: under the "No films" line, as wide as the Themes panel. */
+.home-themes { grid-column: 1 / -1; width: min(760px, 100%); margin: 0 auto; font-size: var(--fs-14); }
+/* A theme is a few words: on a narrow screen a long one wraps, and the button grows with it. */
+.t-chips .chip { height: auto; min-height: 32px; padding: 5px 14px; font-size: var(--fs-13); }
+.chip.few { color: var(--muted); }
+
+/* Active filters as pills right under the search box. The pills are lighter than the rest: a filter stays for the next
+   search, so it has to be visible. */
+.active { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+.active .link-btn { margin-left: 8px; font-size: var(--fs-13); text-transform: uppercase; }
+.fchip { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 4px 0 14px;
+  border-radius: var(--round); border: 1px solid var(--muted); background: var(--raised); color: var(--strong);
+  font-size: var(--fs-13); max-width: 100%; }
+.fchip > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fchip .x { width: 24px; height: 24px; border: 0; border-radius: var(--round); background: none; color: var(--muted);
+  cursor: pointer; font-size: var(--fs-16); line-height: 1; flex: none; }
+.fchip .x:hover { background: var(--raised); color: var(--strong); }
+
+/* "Searched as: …" under the search box: a quiet line on a full-width row of its own under the box and the count. */
+.searched-as { flex: 1 0 100%; order: 3; margin: -2px 0 0; padding-left: 21px; font-size: var(--fs-13);
+  line-height: 18px; color: var(--muted); overflow-wrap: anywhere; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px;
+  font-size: var(--fs-13); text-transform: uppercase; color: var(--muted); }
+.status { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+/* Status pill: dark, with an orange dot in the accent color. */
+.pill { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px;
+  border-radius: var(--round); background: var(--surface); border: 1px solid var(--line); color: var(--text); }
+/* In the search row the pill has one width for "Searching…" and "60+ shots": the search box next to it
+   doesn't change width on every search. */
+.toolbar .bar .pill { min-width: 200px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+/* Count of another source next to the library count ("Archive 24+"): a click leads to the block
+   under the results. The width is fixed so the search box next to it doesn't jump while the archive searches. */
+.src-count { background: none; border: 0; padding: 0; min-width: 160px; height: 30px; font: inherit; color: var(--muted);
+  text-transform: inherit; letter-spacing: inherit; text-align: left; white-space: nowrap; cursor: pointer; }
+.src-count:hover, .src-count:focus-visible { color: var(--strong); text-decoration: underline; text-underline-offset: 3px; }
+.mode { display: inline-flex; align-items: center; gap: 10px; color: var(--text); }
+.mode img { height: 30px; width: auto; display: block; }
+.mode button { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: var(--fs-16); padding: 0 4px; }
+.mode button:hover { color: var(--strong); }
+
+/* The index was rebuilt, the server needs a restart. */
+.restart-line { margin: 0 0 16px; text-align: center; font-size: var(--fs-13); color: var(--muted); }
+.restart-line .link-btn { color: var(--light); font-size: inherit; text-decoration: underline; }
+.alert { border: 1px solid var(--line); background: var(--raised); color: var(--strong); padding: 12px 16px;
+  margin: 0 0 16px; font-size: var(--fs-14); }
+/* Errors of card actions and "Show more" stay visible when the grid is scrolled. */
+#alert, #board-alert, #x-alert, #m-alert { position: sticky; top: 8px; z-index: 30; }
+.alert::before { content: "! "; color: var(--muted); }
+/* A short success line of the AE and PR buttons. */
+.alert.ok::before { content: none; }
+
+.lead { color: var(--muted); font-size: var(--fs-14); margin: 0 0 20px; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.chip { height: var(--pill-h); padding: 0 16px; border-radius: var(--round); border: 1px solid var(--line);
+  background: none; color: var(--text); cursor: pointer; font-size: var(--fs-14); }
+.chip:hover { background: var(--surface); color: var(--strong); }
+
+/* --- shot grid -------------------------------------------------------------------------------- */
+.grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--gap-row) var(--gap); }
+.tile { position: relative; display: block; text-decoration: none; color: var(--text); outline-offset: 3px; }
+.frame { position: relative; aspect-ratio: 16 / 9; background: var(--surface); overflow: hidden; }
+.frame img, .frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.frame video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.frame canvas { opacity: 0; }
+.frame canvas.on { opacity: 1; }
+.tile:hover .frame::after { content: ""; position: absolute; inset: 0;
+  box-shadow: inset 0 0 0 1px var(--strong); pointer-events: none; }
+/* Shot card. At the bottom left of the frame, on a dark pill (readable on light and dark frames): the length,
+   and the era on screen when it differs from the film year. One line under the frame: the film title,
+   truncated, and the film year. The pill leaves 64 px free on the right: two 28 px buttons with their gaps. The
+   other buttons of the row, shown on hover, lie over it. */
+.ov { position: absolute; left: 8px; bottom: 8px; z-index: 2; display: inline-flex; align-items: center;
+  max-width: calc(100% - 16px - 64px); height: 20px; padding: 0 8px; border-radius: var(--round);
+  background: var(--veil); color: var(--light); font-size: var(--fs-10); line-height: 20px;
+  white-space: nowrap; pointer-events: none; }
+.ov-m { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.cap { display: flex; align-items: baseline; gap: 8px; padding: 5px 2px 0; font-size: var(--fs-13); line-height: 18px;
+  color: var(--muted); }
+.cap-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.cap-y { flex: none; }
+/* Under a card of a phrase said in a film (saidTile): the words, two lines at most. */
+.cap-said { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding: 2px 2px 0;
+  font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+/* "Added to …" in place of the line under the frame, for a few seconds after "+". */
+.cap-added .link-btn { flex: none; font-size: var(--fs-13); color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.tile:hover .cap-t, .tile:focus-visible .cap-t { color: var(--strong); }
+/* The preview is loading: the thumbnail stays in place, and a thin bar runs along the bottom edge of the frame. */
+.tload { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 2px; overflow: hidden; opacity: 0;
+  pointer-events: none; transition: opacity .15s .1s; }
+.tload::before { content: ""; position: absolute; top: 0; bottom: 0; width: 30%; background: var(--light);
+  animation: tload 1s linear infinite; }
+@keyframes tload { from { left: -30%; } to { left: 100%; } }
+.tile.loading .tload { opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .tload::before { animation: none; left: 0; width: 100%; } }
+/* Card buttons at the bottom right of the frame: Hide, Download, AE and PR, "Add to collection" last. Shown on hover and
+   focus. For a shot already in a collection, the "Add to collection" button is always shown, light, with a check
+   mark, in the corner (tileBtns in app.js keeps it and Pick last). Every button keeps its place while hidden, so
+   nothing moves on hover. On a card too narrow for the whole row the buttons get smaller and stay inside it. */
+.tile-btns { position: absolute; right: 8px; bottom: 8px; z-index: 3; display: flex; gap: 4px;
+  max-width: calc(100% - 16px); }
+.tile-btns .tbtn { opacity: 0; flex: 0 1 28px; min-width: 0; height: auto; aspect-ratio: 1; }
+.tile:hover .tile-btns .tbtn, .tile:focus-within .tile-btns .tbtn, .tile.dl-busy .tile-btns .tbtn,
+.tile-btns:has([aria-expanded="true"]) .tbtn, .tile.in-board .tbtn-add { opacity: 1; }
+@media (hover: none) { .tile-btns .tbtn { opacity: 1; } }
+.tile.in-board .tbtn-add { background: var(--light); color: var(--bg); }
+/* "Leave this film out of the results" in the top right corner of the card, in search: the bottom is taken by the
+   title. On hover the button takes the place of the 4K/SD mark; on a touch screen the mark moves to the left. */
+.tile-top { position: absolute; top: 8px; right: 8px; z-index: 3; opacity: 0; }
+.tile:hover .tile-top, .tile:focus-within .tile-top { opacity: 1; }
+.tile:hover:has(.tile-top) .res, .tile:focus-within:has(.tile-top) .res { visibility: hidden; }
+@media (hover: none) { .tile-top { opacity: 1; } .tile:has(.tile-top) .res { right: 40px; } }
+.tbtn { position: relative; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0;
+  border-radius: var(--round); background: var(--veil); color: var(--light); cursor: pointer; }
+.tbtn:hover:not(:disabled) { background: var(--light); color: var(--bg); }
+.tbtn:disabled { cursor: default; }
+.tbtn svg { width: 14px; height: 14px; }
+.tbtn.done { background: var(--light); color: var(--bg); }
+/* Cutting in progress: the button spins a ring, and the pill on the left counts seconds. */
+.tile.dl-busy .tbtn-dl svg { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .tile.dl-busy .tbtn-dl svg { animation: none; } }
+.flag { position: absolute; top: 8px; left: 8px; z-index: 2; height: 20px; padding: 0 8px; border-radius: var(--round);
+  background: var(--veil); color: var(--light); font-size: var(--fs-10); line-height: 20px; text-transform: uppercase; }
+.restore { position: absolute; top: 8px; right: 8px; z-index: 3; }
+.res { position: absolute; top: 8px; right: 8px; z-index: 2; height: 20px; padding: 0 6px; border-radius: var(--round);
+  background: var(--veil); color: var(--light); font-size: var(--fs-10); line-height: 20px; pointer-events: none; }
+/* Picked -> AE / PR: each card's state while it runs and after, over the source flag; a failed card's reason under
+   the frame */
+.host-state { position: absolute; top: 8px; left: 8px; z-index: 3; height: 20px; padding: 0 8px; border-radius: var(--round);
+  background: var(--veil); color: var(--light); font-size: var(--fs-10); line-height: 20px; white-space: nowrap;
+  pointer-events: none; }
+.host-state.placed { background: var(--light); color: var(--bg); }
+.host-state.failed, .host-state.skipped { background: var(--accent); color: var(--on-accent); }
+.tile.host-on .flag { visibility: hidden; }
+.host-why { margin: 4px 0 0; color: var(--light); font-size: var(--fs-13); line-height: 1.4; }
+.empty { grid-column: 1 / -1; color: var(--muted); font-size: var(--fs-14); padding: 32px 0; text-align: center; }
+/* "No close matches": one line above the grid when the best shot is below the model's threshold */
+.no-close { margin: 0 0 16px; font-size: var(--fs-14); color: var(--text); }
+.more-wrap { display: flex; justify-content: center; margin-top: 32px; }
+.orphans { margin-top: 32px; font-size: var(--fs-14); color: var(--muted); }
+.orphans ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.orphans li { display: flex; align-items: center; gap: 16px; color: var(--text); }
+
+/* --- film gallery ---------------------------------------------------------------------------- */
+.page-head { display: flex; align-items: baseline; gap: 16px; margin: 8px 0 24px; }
+.gallery { display: grid; grid-template-columns: repeat(var(--film-cols), minmax(0, 1fr)); gap: 40px var(--gap); }
+.film-tile { display: block; text-decoration: none; color: var(--text); }
+.film-tile .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.film-tile:hover .frame::after { box-shadow: inset 0 0 0 1px var(--strong); }
+.film-tile .name { display: block; margin-top: 12px; font-size: var(--fs-16); color: var(--strong); }
+.film-tile .m { display: block; margin-top: 4px; font-size: var(--fs-13); color: var(--muted); text-transform: uppercase; }
+
+/* --- collections ------------------------------------------------------------------------- */
+/* Name field: like the filter fields, only wider. The same field for Film title on Films. */
+.films-q, .new-board input, .b-rename input, .menu-new input { height: var(--pill-h); min-width: 0; padding: 0 16px;
+  border-radius: var(--round); background: var(--bg); border: 1px solid var(--line); color: var(--strong); }
+.films-q:focus, .new-board input:focus, .b-rename input:focus, .menu-new input:focus { outline: none; border-color: var(--muted); }
+.films-q::placeholder, .new-board input::placeholder, .menu-new input::placeholder { color: var(--muted); }
+.page-head { flex-wrap: wrap; }
+.new-board { display: flex; gap: 8px; margin-left: auto; }
+.new-board input { width: 280px; }
+.films-q { width: 280px; margin-left: auto; font: inherit; }
+.board-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px;
+  margin: 8px 0 24px; }
+.bh-title { display: grid; gap: 10px; min-width: 0; }
+.bh-title h1 { overflow-wrap: anywhere; }
+.b-rename { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.b-rename input { width: min(420px, 100%); font-size: var(--fs-16); }
+.bh-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bh-actions .btn-main { width: auto; }
+.bh-ask { color: var(--strong); font-size: var(--fs-14); margin-right: 8px; }
+.board-head > .note { flex-basis: 100%; }
+.note a { color: var(--text); text-underline-offset: 3px; }
+.note a:hover { color: var(--strong); }
+/* "Remove" on a collection card: top right, shown on hover. */
+.tile-act { position: absolute; top: 8px; right: 8px; z-index: 3; opacity: 0; }
+.tile:hover .tile-act, .tile:focus-within .tile-act { opacity: 1; }
+@media (hover: none) { .tile-act { opacity: 1; } }
+/* A collection card's Remove sits where the size pill is (4K, a photo's 5000 × 3200): the pill hides while Remove
+   shows, and on a touch screen, where Remove always shows, it moves below it. */
+.tile:hover:has(.tile-act) .res, .tile:focus-within:has(.tile-act) .res { visibility: hidden; }
+@media (hover: none) { .tile:has(.tile-act) .res { top: 40px; } }
+.tile.gone .frame img, .tile.gone .frame video { opacity: .35; }
+/* A shot just hidden on its card: a thin line in the card's place, for a few seconds. */
+.hidden-line { align-self: start; display: flex; align-items: center; gap: 1ch; height: 32px; padding: 0 12px;
+  background: var(--surface); color: var(--muted); font-size: var(--fs-13); text-transform: uppercase; }
+.board-box { display: grid; gap: 10px; padding-top: 20px; border-top: 1px solid var(--line); }
+.board-box .btn { justify-self: start; }
+/* The "Add to collection" menu: like the filters panel */
+.menu { position: fixed; z-index: 60; width: 320px; max-width: calc(100vw - 32px); background: var(--surface);
+  border: 1px solid var(--line); padding: 16px 18px; display: grid; gap: 12px; font-size: var(--fs-14); }
+.menu-list { display: grid; gap: 8px; max-height: 260px; overflow-y: auto; scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent; }
+.menu-list .check span:first-of-type { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.menu-list .y { color: var(--muted); font-size: var(--fs-13); }
+.menu-new { display: flex; gap: 8px; }
+.menu-new input { flex: 1; height: 28px; padding: 0 12px; font-size: var(--fs-13); }
+
+/* --- shot page ------------------------------------------------------------------------------- */
+.shot-page { display: grid; grid-template-columns: minmax(0, 1fr) var(--side-w); gap: 16px 40px; align-items: start; }
+.shot-page > .alert { grid-column: 1 / -1; }
+.shot-page.broken > .sp-main, .shot-page.broken > .sp-side { display: none; }
+.sp-main { min-width: 0; }
+.player { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100vh - 290px); min-height: 240px;
+  background: var(--frame-bg); overflow: hidden; cursor: pointer; }
+.player img, .player canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.player video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.player canvas { opacity: 0; }
+.player canvas.on { opacity: 1; }
+.p-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0 0;
+  font-size: var(--fs-14); color: var(--text); }
+.p-note { margin: 6px 0 0; font-size: var(--fs-13); }
+/* In and Out: the track (shot, selected range, playhead) and the nudge buttons */
+.trim { display: grid; gap: 10px; margin-top: 14px; }
+.trim-track { position: relative; height: 10px; background: var(--surface); cursor: pointer; touch-action: none; }
+/* The bar is thin but must be easy to hit: an invisible area 8 px above and below. */
+.trim-track::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; bottom: -8px; }
+.trim-track > span { position: absolute; top: 0; bottom: 0; }
+.t-shot { box-shadow: inset 0 0 0 1px var(--muted); }
+.t-sel { background: var(--line); box-shadow: inset 2px 0 0 var(--strong), inset -2px 0 0 var(--strong); }
+.t-head { width: 1px; background: var(--strong); }
+/* The found moment of a long shot in the results: the player starts there. */
+.t-at { width: 2px; margin-left: -1px; background: var(--accent); }
+.trim-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
+.trim-edge { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--fs-14); }
+.trim-edge .label { min-width: 64px; }
+.trim-edge .btn-small { padding: 0 9px; }
+.trim-edge .tc { color: var(--strong); padding: 0 4px; }
+.t-shift { color: var(--muted); font-size: var(--fs-13); min-width: 9ch; }
+.said { margin-top: 16px; font-size: var(--fs-13); max-height: 12em; overflow-y: auto; }   /* a long take's talk scrolls */
+/* A phrase: a click puts In and Out around it. */
+.said-line { display: block; width: 100%; margin: 2px 0 0; padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.said-line:hover { color: var(--strong); text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.strip-head { display: flex; justify-content: space-between; gap: 16px; margin: 20px 0 8px; }
+.strip { display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; padding: 2px 2px 10px; scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent; outline: none; }
+.strip a { flex: none; display: block; text-decoration: none; color: var(--muted); font-size: var(--fs-10); }
+.strip .frame { height: var(--strip-h); width: calc(var(--strip-h) * 16 / 9); }
+.strip a > span { display: block; margin-top: 4px; }
+.strip a:hover > span { color: var(--text); }
+.strip a:hover .frame::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px var(--muted); }
+.strip a.current .frame::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px var(--strong); }
+.strip a.current > span { color: var(--strong); }
+.strip a.gone .frame { opacity: .35; }
+.strip a.sel .frame::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px var(--text); }
+.strip a.sel.current .frame::after { box-shadow: inset 0 0 0 2px var(--strong); }
+.strip a.sel > span { color: var(--strong); }
+.sel-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-top: 2px; }
+.sel-line .label.on { color: var(--strong); text-transform: none; font-size: var(--fs-14); }
+
+.sp-side { display: grid; gap: 20px; font-size: var(--fs-14); }
+.sp-side h1 { overflow-wrap: anywhere; }
+.shot-line { margin: -12px 0 0; color: var(--text); overflow-wrap: anywhere; }   /* close under the title */
+.ctx { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.ctx-nav { display: inline-flex; align-items: center; gap: 4px; }
+.facts { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 8px 12px; margin: 0;
+  padding-top: 16px; border-top: 1px solid var(--line); }
+.facts dt { color: var(--muted); font-size: var(--fs-13); text-transform: uppercase; padding-top: 1px; }
+.facts dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.dialog-note { color: var(--muted); font-size: var(--fs-13); }
+.download { display: grid; gap: 14px; padding-top: 20px; border-top: 1px solid var(--line); }
+.opts { display: grid; gap: 8px; font-size: var(--fs-14); }
+.note { color: var(--muted); font-size: var(--fs-13); }
+.note.error { color: var(--strong); }
+.note.busy { display: flex; align-items: center; gap: 8px; color: var(--text); }
+/* The note under "Download shot" changes after every click (a hint, "Preparing…", "Done: …") and takes
+   one to four lines. Room for four is reserved up front: the buttons below and the whole page,
+   scrolled to the bottom, don't jump. */
+#s-dl-note { min-height: 4lh; }
+#s-dl-note.busy { align-items: flex-start; }
+#s-dl-note.busy .dot { margin-top: calc((1lh - 7px) / 2); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sp-side > .note { margin-top: -10px; }
+
+/* --- narrow screens: fewer columns, nothing breaks --------------------------------------------- */
+@media (max-width: 1279px) { :root { --cols: 4; --side-w: 340px; } }
+@media (max-width: 1100px) {
+  :root { --cols: 3; --film-cols: 2; }
+  .shot-page { grid-template-columns: minmax(0, 1fr); }
+  .player { max-height: 70vh; }
+}
+@media (max-width: 760px) {
+  :root { --cols: 2; --film-cols: 1; --pad: 16px; }
+  .nav { gap: 16px; flex-wrap: wrap; row-gap: 6px; }
+  .new-board, .films-q { margin-left: 0; width: 100%; }
+  .f-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .f-more .f-row .f-label { padding-top: 0; }
+  .filters, .themes, .hidden-panel { padding: 16px; max-height: calc(100vh - 220px); }
+  .h-grid { --cols: 2; }
+  .field { padding-left: 14px; }
+  .searched-as { padding-left: 15px; order: 1; }  /* right under the box, the count below it */
+  .toolbar .bar { order: 2; }
+  .field-btn { padding: 0 10px; }
+  .new-board input { flex: 1; width: auto; }
+}
+@media (max-width: 480px) {
+  .nav a .no { display: none; }
+}
+/* Field for the execCommand copy fallback: off screen */
+.copy-box { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; }
+/* The mark at the top left of a card doesn't run under Remove or the size mark at the top right. */
+.tile .flag { max-width: calc(100% - 112px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* The Archives tab (web/archive.js): an archive shot's preview is its own file, so the video itself shows. */
+.frame video.mia-v { inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .12s; }
+.frame video.mia-v.on { opacity: 1; }
+.mia-credit { color: var(--muted); text-decoration: none; white-space: nowrap; }
+/* The place of the result count is kept before a search too: the search box and its filter icon stay where they are. */
+#m-status { min-width: 200px; }
+@media (max-width: 1100px) { #m-status:empty { display: none; } }   /* the count is on a row of its own here */
+.mia-credit:hover { color: var(--text); }
+
+/* The Download tab (web/download.js): the link box, the video, up to three options as tiles, height,
+   section, folder; below, the queue and history as cards, and at the bottom a line when yt-dlp or ffmpeg is missing. */
+#v-download { max-width: 1080px; margin: 0 auto; }
+.d-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 0 0 24px; }
+/* Empty tab: one line under the box instead of nothing; later the history takes its place */
+.d-hint { margin: -8px 0 0; padding: 0; color: var(--muted); font-size: var(--fs-14); }
+/* Rights: a quiet line right under the box */
+.d-rights { margin: -8px 0 0; padding: 0; color: var(--muted); font-size: var(--fs-14); }
+/* Claude's links wait in the box unchecked: one line above it */
+.d-claude { margin: 0 0 -8px; color: var(--text); font-size: var(--fs-14); }
+#d-url { flex: 1; min-width: 0; height: 22px; max-height: 220px; border: 0; background: none; outline: none; padding: 0 8px;
+  color: var(--strong); font: inherit; font-size: var(--fs-16); line-height: 22px; resize: none; overflow: hidden; }
+#d-url::placeholder { color: var(--muted); }
+/* Several links: the box grows line by line (up to 10), then scrolls */
+#d-url-field.multi { height: auto; min-height: var(--field-h); align-items: flex-start; padding-top: 10px; padding-bottom: 10px;
+  border-radius: 22px; }
+#d-url-field.multi > .icon { margin-top: 3px; }
+#d-url-field.multi #d-url { overflow-y: auto; }
+#d-url-field.multi #d-clear { margin-top: -5px; }
+.d-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 22px; border: 1px solid var(--line); background: var(--surface); }
+.d-video { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; align-items: start; }
+.d-thumb img { object-fit: cover; }
+.d-meta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
+.d-meta h1 { overflow-wrap: anywhere; }
+.d-sub { margin: 0; color: var(--muted); font-size: var(--fs-14); }
+.d-meta .note { margin: 4px 0 0; color: var(--text); }
+.d-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.d-presets[data-n="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.d-tile { display: grid; align-content: start; gap: 6px; min-height: 112px; padding: 14px 16px; text-align: left;
+  border: 1px solid var(--line); border-radius: 2px; background: var(--bg); color: var(--text); cursor: pointer; }
+.d-tile:hover:not(:disabled) { border-color: var(--muted); }
+.d-tile[aria-pressed="true"] { border-color: var(--light); box-shadow: inset 0 0 0 1px var(--light); }
+.d-tile:disabled { opacity: .45; cursor: default; }
+.d-tile-name { color: var(--strong); font-size: var(--fs-15); text-transform: uppercase; }
+.d-tile-sub { color: var(--muted); font-size: var(--fs-13); }
+.d-tile-plan { color: var(--text); font-size: var(--fs-13); margin-top: auto; padding-top: 6px; }
+.d-row-top { align-items: start; }
+.d-row-top > .f-label { padding-top: 8px; }
+.d-chapters { display: flex; flex-wrap: wrap; gap: 6px; max-height: 172px; overflow-y: auto; }
+.d-chap { display: inline-flex; align-items: baseline; gap: 8px; max-width: min(100%, 420px); height: 30px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: var(--round); background: var(--bg); color: var(--text);
+  font-size: var(--fs-13); cursor: pointer; }
+.d-chap > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.d-chap:hover { border-color: var(--muted); }
+.d-chap[aria-pressed="true"] { border-color: var(--light); color: var(--strong); background: var(--raised); }
+.d-chap-t { color: var(--muted); font-variant-numeric: tabular-nums; }
+.d-donebox { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: var(--fs-13);
+  color: var(--muted); min-width: 0; }
+.d-done { color: var(--strong); }
+.d-busy { color: var(--text); }
+.d-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.d-line { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 8px 16px; align-items: center;
+  padding: 8px; border: 1px solid var(--line); background: var(--bg); }
+.d-line.failed .d-lthumb { opacity: .4; }
+.d-line.quiet { opacity: .6; }
+.d-lthumb img { object-fit: cover; }
+.d-lbody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
+.d-ltitle { color: var(--strong); font-size: var(--fs-15); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.d-line .tbtn[aria-expanded="true"] { background: var(--light); color: var(--bg); }
+.d-lopts { grid-column: 1 / -1; display: grid; gap: 10px; padding: 10px 4px 4px; border-top: 1px solid var(--line); }
+.d-opts { display: grid; gap: 12px; }
+.d-row { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 12px; }
+.d-row .seg { justify-self: start; }
+.d-row .seg button:disabled { opacity: .35; cursor: default; }
+.d-conv { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; min-width: 0; }
+.d-conv-hint { color: var(--muted); font-size: var(--fs-13); }
+.d-conv .seg button { white-space: nowrap; }
+.d-times { display: flex; align-items: center; gap: 10px; }
+.d-time, .d-folder select { height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--round);
+  background: var(--bg); color: var(--strong); font-size: var(--fs-14); }
+.d-time { width: 11ch; text-align: center; }
+.d-time::placeholder { color: var(--muted); }
+.d-time:focus, .d-folder select:focus { outline: none; border-color: var(--muted); }
+.d-folder { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; }
+.d-folder select { max-width: 280px; cursor: pointer; }
+.d-path { flex-basis: 100%; font-size: var(--fs-13); overflow-wrap: anywhere; }
+.d-go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.d-go .btn-main { width: auto; min-width: 200px; }
+.d-go .note.error { color: var(--strong); }
+.d-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.d-list > .label { margin-top: 4px; }
+.d-list > .label ~ .label { margin-top: 16px; }
+.d-item { display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; gap: 16px; align-items: center;
+  padding: 10px; border: 1px solid var(--line); background: var(--surface); }
+.d-cthumb img { object-fit: cover; }
+.d-cbody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
+.d-ctitle { color: var(--strong); font-size: var(--fs-15); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a.d-ctitle { text-decoration: none; }
+a.d-ctitle:hover { text-decoration: underline; }
+a.d-cthumb { display: block; }
+.d-csub, .d-cstate { color: var(--muted); font-size: var(--fs-13); }
+.d-cstate { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.d-cfile { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; max-width: 100%; }
+.d-err { color: var(--strong); }
+.d-bar { height: 2px; background: var(--line); overflow: hidden; }
+.d-bar > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .4s linear; }
+.d-cbtns { display: flex; gap: 4px; }
+.d-cbtns .tbtn { background: var(--raised); color: var(--text); }
+/* yt-dlp or ffmpeg missing: a line right under the content, without a rule or a large gap */
+.d-tool { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 20px; padding: 0;
+  font-size: var(--fs-13); }
+.d-tool:empty { display: none; }
+.d-tool code { color: var(--strong); font: inherit; }
+@media (max-width: 760px) {
+  .d-card { padding: 14px; gap: 18px; }
+  .d-video { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .d-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .d-row .seg { justify-self: stretch; }
+  .d-row .seg button { flex: 1; padding: 0 6px; }
+  .d-conv .seg { width: 100%; }
+  .d-tile { min-height: 0; padding: 12px; }
+  .d-go .btn-main { width: 100%; }
+  .d-item, .d-line { grid-template-columns: 88px minmax(0, 1fr); gap: 10px 12px; }
+  .d-line > .d-cbtns { grid-column: 1 / -1; justify-content: flex-end; }
+  .d-presets, .d-presets[data-n="2"] { grid-template-columns: minmax(0, 1fr); }
+  .d-cbtns { grid-column: 1 / -1; justify-content: flex-end; }
+  .d-folder select { max-width: 100%; flex: 1; }
+}
+
+/* The Search tab: the Moving Image Archive block under the library results and the "Search elsewhere" line.
+   A rule separates the block, like a beat in a collection: the sources don't mix. */
+.mix { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+.mix-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 16px; }
+.mix-title { font: 500 var(--fs-15)/1.25 var(--font); color: var(--strong); margin: 0; letter-spacing: var(--track); }
+.mix-head .mia-credit { font-size: var(--fs-13); text-transform: uppercase; }
+.mix-head .btn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block;
+  line-height: 26px; }
+.mix-head .status { margin-left: auto; font-size: var(--fs-13); text-transform: uppercase; color: var(--muted); }
+.mix .alert { margin-bottom: 0; }
+.mix .more-wrap:has(> .btn[hidden]) { display: none; }   /* an empty row under the block takes no space */
+/* YouTube video card: the title and channel always show under the cover, so a video isn't mistaken for a shot. */
+.yt-tile .yt-cap { display: block; padding: 8px 2px 0; }
+.yt-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: var(--fs-13); line-height: 1.35; color: var(--text); overflow-wrap: anywhere; }
+.yt-channel { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 1.35; color: var(--muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yt-tile:hover .yt-name, .yt-tile:focus-visible .yt-name { color: var(--strong); }
+/* External collection item (an archive clip, a video, a photo): the same card with a kind mark in the corner. The
+   mark is short, so on a phone it fits next to Remove. Without a link (the server didn't let it through) the card
+   doesn't look clickable. */
+.link-tile .flag { max-width: calc(100% - 84px); }
+.link-tile:not([href]) { cursor: default; }
+/* Play on click: a card that can play on the page shows a triangle in the middle of the frame on
+   hover. The player (a YouTube or Vimeo frame, the video of an archive clip) takes the place of the
+   frame over the cover and the frame buttons; Escape, a click on the caption under the frame or on
+   another card closes it. */
+.play-mark { position: absolute; left: 50%; top: 50%; z-index: 2; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border-radius: 50%; background: var(--veil); opacity: 0; pointer-events: none; transition: opacity .12s; }
+.play-mark::before { content: ""; position: absolute; left: 17px; top: 13px; border-style: solid; border-width: 9px 0 9px 14px;
+  border-color: transparent transparent transparent var(--light); }
+.link-tile:hover .play-mark, .link-tile:focus-visible .play-mark { opacity: 1; }
+@media (hover: none) { .play-mark { opacity: 1; } }
+.link-tile.playing .play-mark, .link-tile.playing .flag { display: none; }
+.play-box { position: absolute; inset: 0; z-index: 4; background: #000; }
+.frame .play-v { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; opacity: 1;
+  pointer-events: auto; object-fit: contain; background: #000; }
+.link-tile.playing .frame::after { display: none; }
+.frame-note { position: absolute; left: 8px; right: 8px; top: 50%; z-index: 1; transform: translateY(-50%);
+  color: var(--muted); font-size: var(--fs-13); text-align: center; pointer-events: none; }
+/* A link card's title and host under its picture: seen when there is no picture instead of an empty box. */
+.frame-text { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+  gap: 6px; padding: 32px 36px 16px; text-align: center; pointer-events: none; }  /* clear of the flag and the side arrows */
+.frame-title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  color: var(--text); font-size: var(--fs-14); line-height: 1.3; overflow-wrap: anywhere; }
+.frame-host { color: var(--muted); font-size: var(--fs-13); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.b-part-count { color: var(--muted); font-size: var(--fs-13); }
+
+/* "Pick", the caption and manual order on the collection page. A picked card has a thin light frame, and its
+   pick button is light and always shown, in the bottom right corner. The "Move earlier" and "Move later" arrows
+   sit at the frame edges, the caption button first in the row at the bottom right, pick last: all shown on hover
+   and focus, and always on a touch screen. A group heading is the edit-caption button, with the group's arrows to
+   its right. */
+.bh-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.b-view { height: 30px; padding: 2px; }
+.b-view button { padding: 0 12px; }
+.tile.picked .frame::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px var(--light);
+  pointer-events: none; }
+.tile.picked .tile-btns .tbtn-pick { opacity: 1; }
+.tile[data-key] .ov { max-width: calc(100% - 16px - 96px); }
+.tile-move { position: absolute; top: 50%; z-index: 3; margin-top: -14px; opacity: 0; }
+.tmove-up { left: 8px; }
+.tmove-down { right: 8px; }
+.tile:hover .tile-move, .tile:focus-within .tile-move { opacity: 1; }
+@media (hover: none) { .tile-move { opacity: 1; } }
+/* On a phone the frame is short: Remove and the bottom buttons already sit on the right, so both arrows go
+   side by side on the left. */
+@media (max-width: 760px) {
+  .tmove-down { right: auto; left: 8px; }
+  .tmove-up ~ .tmove-down { left: 40px; }
+}
+.note-input { display: block; width: 100%; height: 28px; margin: 5px 0 0; padding: 0 10px; border: 1px solid var(--muted);
+  border-radius: var(--round); background: var(--bg); color: var(--strong); font: inherit; font-size: var(--fs-13); }
+.note-input:focus { outline: none; border-color: var(--light); }
+.note-input::placeholder { color: var(--muted); }
+.b-part { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.b-part .note-input { flex: 1 1 280px; max-width: 640px; height: 32px; margin: 0; font-size: var(--fs-15); }
+.b-part-name { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit;
+  text-align: left; cursor: text; overflow-wrap: anywhere; min-width: 0; }
+.b-part-name:hover { text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 4px; }
+.b-part-btns { display: flex; gap: 4px; opacity: 0; }
+.b-part:hover .b-part-btns, .b-part:focus-within .b-part-btns { opacity: 1; }
+@media (hover: none) { .b-part-btns { opacity: 1; } }
+.b-part-btns .tbtn { background: var(--raised); color: var(--text); }
+.elsewhere { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 40px 0 0;
+  font-size: var(--fs-13); color: var(--muted); }
+.elsewhere a { color: var(--text); text-decoration: none; }
+.elsewhere a:hover, .elsewhere a:focus-visible { color: var(--strong); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .mix-head .status { margin-left: 0; flex-basis: 100%; }
+  .src-count { min-width: 0; }   /* on a phone the count goes on the row with the library count */
+}
+
+/* --- storyboard: the Storyboard view of a collection --------------------------------------------- */
+/* The board: header, stages, project details, headline, parts and lines.
+   In a line, option tiles on the left and text on the right. Orange is only the current stage dot, the part
+   labels and Export for Figma. */
+.b-mode { height: 30px; padding: 2px; }
+.b-mode button { padding: 0 12px; }
+.sb { display: grid; margin-top: 4px; }
+.sb-head { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: var(--pad); padding: 4px 0 20px; }
+.sb-head.with-logo { grid-template-columns: 1fr auto 1fr; }
+/* The studio logo from the settings: at most 150 px wide, never taller than the header text. */
+.sb-logo { display: block; justify-self: center; width: auto; height: auto; max-width: 150px; max-height: 40px;
+  pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.sb-head-l, .sb-head-r { display: grid; gap: 2px; min-width: 0; font-size: var(--fs-14); text-transform: uppercase; }
+.sb-head-r { justify-items: end; text-align: right; }
+.sb-head-r .sb-f { text-align: right; }
+.sb-more { width: fit-content; font-size: var(--fs-13); text-transform: uppercase; }
+.sb-stages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); }
+.sb-stage { display: flex; align-items: center; gap: 8px; padding: 14px 0; border: 0; background: none; text-align: left;
+  color: var(--muted); font-size: var(--fs-14); text-transform: uppercase; cursor: pointer; }
+.sb-stage:hover { color: var(--text); }
+.sb-stage[aria-pressed="true"] { color: var(--strong); }
+.sb-stage[aria-pressed="true"]::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); }
+.sb-pass { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; padding: 24px 0 8px; }
+.sb-pair { display: grid; gap: 4px; align-content: start; min-width: 0; }
+/* A board field: looks like text, a click opens an input. An empty one quietly shows "+ field name". */
+.sb-f { display: block; width: calc(100% + 8px); padding: 2px 4px; margin: 0 -4px; border: 0; border-radius: 4px;
+  background: none; color: var(--strong); text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; }
+.sb-f:hover { background: var(--surface); }
+.sb-f.empty { color: var(--muted); }
+.sb-fbox { min-width: 0; }
+/* Heading font: --sb-font is set by the page from [storyboard] font (web/app.js, renderStory). */
+.sb-title, .sb-part-title, .sb-say { font-family: var(--sb-font, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif);
+  font-weight: 500; letter-spacing: -0.03em; }
+.sb-title { margin: 16px -4px 24px; font-size: 48px; line-height: 1.1; }
+.sb-part { display: grid; }
+.sb-part-head { display: grid; gap: 8px; padding: 28px 0 12px; border-top: 1px solid var(--line); }
+.sb-part-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; min-height: 28px; font-size: var(--fs-14); text-transform: uppercase; }
+.sb-part-meta .sb-f { width: auto; }
+.sb-part-title { font-size: 32px; line-height: 1.15; }
+.sb-part-head .sb-pair { grid-template-columns: 90px minmax(0, 1fr); max-width: 1100px; }
+.sb-part-head .sb-pair .sb-f { color: var(--text); }
+/* A board line, as in the SVG for Figma (server/storyboard.py): frames on the left, text on the right.
+   The large frame is the first option with the line's text over it (serif font, white, centered, light
+   darkening); under it the other options, 4 per row on a wide screen, captioned "N · caption · year ↗". */
+.sb-line { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: 24px 48px; align-items: start;
+  padding: 24px 0 10px; border-top: 1px solid var(--line); }
+.sb-frames { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.sb-still { min-width: 0; container-type: inline-size; }
+.sb-over { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center;
+  padding: 6cqi 7cqi; background: rgba(0, 0, 0, .38); pointer-events: none; }
+.sb-over-t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; max-height: 100%;
+  color: #FFFFFF; font-family: "Playfair Display", ui-serif, Georgia, "Times New Roman", serif; font-weight: 400;
+  font-size: clamp(16px, 5.2cqi, 44px); line-height: 1.2; text-align: center; white-space: pre-line; overflow-wrap: anywhere; }
+.tile.playing .sb-over, .frame:has(.sb-over) .play-mark { display: none; }
+.sb-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.sb-opt { min-width: 0; }
+/* The tile is narrow: the shot length doesn't fit (it shows on the shot page); the kind mark gets the full width. */
+.sb-opt .ov { display: none; }
+.sb-opt .tile .flag { max-width: calc(100% - 16px); }
+.sb-optcap { display: flex; align-items: baseline; gap: 6px; min-width: 0; padding: 6px 2px 0; color: var(--muted);
+  font-size: var(--fs-13); line-height: 18px; white-space: nowrap; }
+.sb-on, .sb-oyear { flex: none; }
+.sb-oname { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+.sb-go { flex: none; margin-left: auto; padding: 0 2px; color: var(--light); text-decoration: none; }
+.sb-go:hover, .sb-go:focus-visible { color: var(--strong); }
+.sb-text { display: grid; gap: 10px; align-content: start; min-width: 0; font-size: var(--fs-14); }
+.sb-cap { color: var(--muted); font-size: var(--fs-10); text-transform: uppercase; overflow-wrap: anywhere; }
+/* A part label can be up to 40 characters: the row wraps, and a long label goes on its own line and breaks anywhere. */
+.sb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.sb-row .sb-fbox { flex: 1 1 120px; }
+.sb-part-l { flex: 0 1 auto; min-width: 0; color: var(--accent); font-weight: 500; text-transform: uppercase; overflow-wrap: anywhere; }
+.sb-time { text-transform: uppercase; }
+.sb-kind { height: 28px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--round); background: var(--surface);
+  color: var(--text); font-size: var(--fs-10); text-transform: uppercase; }
+.sb-say { font-size: 28px; line-height: 1.2; }
+.sb-say:not(.empty)::before { content: "“"; }
+.sb-say:not(.empty)::after { content: "”"; }
+.sb-say.empty { font-family: var(--font); font-size: var(--fs-14); letter-spacing: normal; }
+.sb-text .sb-style, .sb-text .sb-src { color: var(--muted); font-size: var(--fs-13); }
+.sb-src:not(.empty)::before { content: "— "; }
+.sb-text .sb-pair .sb-f { color: var(--text); }
+.sb-open { margin-top: 2px; font-size: var(--fs-13); text-transform: uppercase; }
+.sb-footage { display: grid; gap: 6px; margin-top: 6px; }
+.sb-footage ol { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); }
+.sb-footage li { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 4px; }
+.sb-fn { color: var(--muted); }
+.sb-ft { color: var(--text); overflow-wrap: anywhere; }
+.sb-fu { grid-column: 2; color: var(--muted); overflow-wrap: anywhere; text-decoration: none; }
+.sb-fu:hover, .sb-fu:focus-visible { color: var(--strong); text-decoration: underline; text-underline-offset: 3px; }
+.sb-none { margin: 0; font-size: var(--fs-14); }
+/* The buttons of a line or a part (drag, up, down, delete), as on a group heading: shown on hover and focus. */
+.sb-part-meta .b-part-btns { margin-left: auto; }
+.sb-meta .b-part-btns { min-width: 124px; justify-content: flex-end; }   /* four buttons: the field before them stays in place */
+.sb-line:hover .b-part-btns, .sb-line:focus-within .b-part-btns, .sb-part-head:hover .b-part-btns,
+.sb-part-head:focus-within .b-part-btns { opacity: 1; }
+.sb-grip { cursor: grab; }
+.sb-grip svg { stroke-width: 2; stroke-linecap: round; }
+/* The empty fields of a line in one row; an open one takes the whole width. */
+.sb-adds { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: var(--fs-13); }
+.sb-adds .sb-fbox:has(.sb-ed) { flex: 1 0 100%; }
+/* "+ Line" and "+ Part" under a line. */
+.sb-gap { display: flex; gap: 20px; min-height: 32px; padding-bottom: 10px; opacity: 0; }
+.sb-line:hover + .sb-gap, .sb-gap:hover, .sb-gap:focus-within, .sb-gap.open, .sb-gap.editing { opacity: 1; }
+@media (hover: none) { .sb-gap { opacity: 1; } }
+.sb-gap .link-btn { font-size: var(--fs-13); text-transform: uppercase; }
+.sb-gap .sb-ed { flex: 1; max-width: 900px; padding-bottom: 14px; }
+.sb-script.first { max-width: 900px; padding: 8px 0 24px; }
+.sb-form { padding: 24px 0 16px; }
+.sb-form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-bottom: 8px; }
+/* Items in no line: small cards over the whole width. Without any, only a place to drop a card while one is dragged. */
+.sb-loose { display: grid; gap: 14px; padding: 24px 0; border-top: 1px solid var(--line); }
+.sb-loose .sb-opts { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.sb-loose.none { visibility: hidden; }
+.sb.drag-card .sb-loose.none { visibility: visible; }
+/* Where a dragged card or line would go. */
+.sb-line.drop-in, .sb-loose.drop-in { outline: 2px solid var(--light); outline-offset: 4px; }
+.sb-line.drop-before { box-shadow: inset 0 2px 0 var(--light); }
+.sb-line.drop-after, .sb-part-head.drop-after { box-shadow: inset 0 -2px 0 var(--light); }
+/* What the last step did, with Undo: stays in sight at the bottom of the window. */
+.sb-said { position: sticky; bottom: 16px; z-index: 20; justify-self: start; border: 1px solid var(--line); }
+.sb-said.error { color: var(--strong); text-transform: none; height: auto; min-height: 32px; padding: 6px 12px; }
+.sb-said .undo { color: var(--text); }
+.menu-list .sb-lines { margin: 0 0 4px; }
+.sb-ed { display: grid; gap: 6px; }
+.sb-ed input, .sb-ed textarea { width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface); color: var(--strong); }
+.sb-ed textarea { min-height: 96px; resize: vertical; }
+.sb-ed-btns { display: flex; align-items: center; gap: 12px; }
+@media (max-width: 1500px) { .sb-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .sb-head, .sb-head.with-logo { grid-template-columns: 1fr; }
+  .sb-logo { justify-self: start; }
+  .sb-head-r { justify-items: start; text-align: left; }
+  .sb-stages, .sb-pass, .sb-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sb-line { grid-template-columns: 1fr; }
+  .sb-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sb-title { font-size: 32px; }
+  .sb-say { font-size: 22px; }
+}
+
+/* AE and PR: the card's small buttons with two letters instead of an icon; on the shot page they stand next to
+   Download shot. While the server prepares the file and the app places it, the button spins like Download. */
+.tbtn-host { font-size: var(--fs-10); font-weight: 600; letter-spacing: .02em; }
+.tbtn-host.busy svg { animation: spin 1s linear infinite; }
+.tile-btns:has(.tbtn-host.busy, .tbtn-host.done) .tbtn { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .tbtn-host.busy svg { animation: none; } }
+.dl-row { display: flex; gap: 8px; }
+.dl-row .btn-main { flex: 1; width: auto; }
+.host-btn { padding: 0 14px; font-weight: 500; }

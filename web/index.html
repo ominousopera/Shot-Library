@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shot Library</title>
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+<script src="/archive.js" defer></script>
+<script src="/download.js" defer></script>
+<script src="/youtube.js" defer></script>
+<script src="/settings.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <nav class="nav" data-t-aria="nav_label">
+    <a href="/" id="nav-search"><span class="no">01</span> <span data-t="nav_search">Search</span></a>
+    <a href="/?view=films" id="nav-films"><span class="no">02</span> <span data-t="nav_films">Films</span></a>
+    <a href="/?view=collections" id="nav-boards"><span class="no">03</span> <span data-t="nav_boards">Collections</span></a>
+    <a href="/?view=archives" id="nav-archives" hidden><span class="no">04</span> <span data-t="nav_archives">Archives</span></a>
+    <a href="/?view=download" id="nav-download" hidden><span class="no">05</span> <span data-t="nav_download">Download</span></a>
+    <a href="/?view=settings" id="nav-settings"><span class="no">06</span> <span data-t="nav_settings">Settings</span></a>
+  </nav>
+</header>
+
+<main>
+  <!-- The index was rebuilt while the server was running (the restart_needed field in /api/health): one quiet line. -->
+  <p class="restart-line" id="restart-line" role="status" data-t="restart_needed" hidden>The search index was rebuilt. Quit Shot Library and open it again to use it.</p>
+  <!-- Shot Library was updated or started again while this page was open and something was going on in it
+       (web/app.js, checkUpdate; web/settings.js, setupShow). -->
+  <p class="restart-line" id="update-line" role="status" hidden><span data-t="page_updated">Shot Library restarted.</span> <button type="button" class="link-btn" id="update-reload" data-t="page_reload">Reload</button></p>
+  <!-- Home page (showcase), search and results. Hidden shots open in a window over it (the eye button). -->
+  <section id="v-search">
+    <!-- The search box spans the grid; the result count is on the right in the same row. The grid is right below. -->
+    <div class="toolbar">
+    <form class="search" id="search-form" role="search" autocomplete="off">
+      <div class="field">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+        <input id="q" name="q" type="search" maxlength="300" spellcheck="false" enterkeyhint="search" data-t-aria="placeholder">
+        <button type="button" class="field-btn" id="themes-btn" aria-expanded="false" aria-controls="themes" data-t="themes">Themes</button>
+        <button type="button" class="icon-btn" id="filter-btn" aria-expanded="false" aria-controls="filters" data-t-title="filters" data-t-aria="filters">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>
+          <span class="badge" id="filter-badge" hidden></span>
+        </button>
+        <!-- Hidden shots: a quiet icon next to the filters opens their window (the page has no footer) -->
+        <button type="button" class="icon-btn" id="hidden-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="hidden-panel" data-t-title="hidden_link" data-t-aria="hidden_link">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 8s2.3-4 6.2-4 6.2 4 6.2 4-2.3 4-6.2 4-6.2-4-6.2-4z"/><circle cx="8" cy="8" r="1.8"/><path d="M3 13 13 3"/></svg>
+        </button>
+      </div>
+
+      <!-- The filters panel comes from GET /api/filters: five rows, two check boxes and a collapsed film choice
+           (server/filters.py). -->
+      <div class="filters" id="filters" role="group" data-t-aria="filters" hidden>
+        <div class="f-body" id="f-body"></div>
+        <div class="f-foot">
+          <button type="button" class="link-btn" id="f-reset" data-t="reset">Clear filters</button>
+          <button type="button" class="btn btn-small" id="f-close" data-t="done">Done</button>
+        </div>
+      </div>
+      <!-- Themes: ready-made searches in groups (GET /api/themes) -->
+      <div class="themes" id="themes" role="group" data-t-aria="themes" hidden>
+        <p class="lead" data-t="themes_lead">Ready-made searches for common scenes. Picking one fills in the search box and keeps your filters.</p>
+        <div id="themes-body"></div>
+      </div>
+      <!-- Hidden shots (GET /api/hidden): a window like the filters panel, with a grid that scrolls inside it.
+           Unhide shot brings a shot back; marks whose shots left the index are listed under the grid. -->
+      <div class="hidden-panel" id="hidden-panel" role="dialog" data-t-aria="hidden_link" hidden>
+        <div class="h-head">
+          <span class="f-label" data-t="hidden_link">Hidden shots</span>
+          <span class="label" id="hidden-count"></span>
+          <button type="button" class="btn btn-small" id="h-close" data-t="done">Done</button>
+        </div>
+        <div class="h-body" id="h-body">
+          <div class="alert" id="hidden-alert" role="alert" hidden></div>
+          <div class="grid h-grid" id="hidden-grid"></div>
+          <section class="orphans" id="orphans" hidden></section>
+        </div>
+      </div>
+    </form>
+
+    <div class="bar">
+      <div class="status" id="status" aria-live="polite"></div>
+    </div>
+    <!-- How a Russian query was understood: what went to the model after the glossary (the searched_as field)
+         and the words it left in Russian (not_translated). Only when there is either; no buttons. -->
+    <p class="searched-as" id="searched-as" hidden></p>
+    </div>
+    <!-- Active filters: pills right under the search box and a button that clears them all at once -->
+    <div class="active" id="active" hidden></div>
+    <div class="alert" id="alert" role="alert" hidden></div>
+    <!-- The best shot is below the model's threshold (no_close_match in the search answer): one line above the grid -->
+    <p class="no-close" id="no-close" role="status" data-t="no_close_match" hidden>No close matches. These are the nearest shots.</p>
+
+    <div class="grid" id="grid"></div>
+    <div class="more-wrap"><button type="button" class="btn" id="more" hidden data-t="more">Show more</button></div>
+
+    <!-- Where the words of the query are said in the films (GET /api/speech, wordsShow in app.js). Only when there is
+         such a place: films without recognized speech show nothing here. -->
+    <section class="mix" id="words" aria-labelledby="w-title" hidden>
+      <div class="mix-head">
+        <h2 class="mix-title" id="w-title" data-t="words_title">Said in your films</h2>
+        <div class="status" id="w-count"></div>
+      </div>
+      <div class="grid" id="w-grid"></div>
+      <div class="more-wrap"><button type="button" class="btn" id="w-more" hidden data-t="more">Show more</button></div>
+    </section>
+
+    <!-- Moving Image Archive under the library results, for a text search (web/archive.js, mixRender).
+         It searches by itself for a query sent in this tab; for a link opened from outside, and after an error,
+         its header shows a button. With [archive] enabled = false there is no block. -->
+    <section class="mix" id="mix" aria-labelledby="x-title" hidden>
+      <div class="mix-head">
+        <h2 class="mix-title" id="x-title">Moving Image Archive</h2>
+        <a class="mia-credit" id="x-credit" target="_blank" rel="noopener noreferrer" data-t="mia_rights">listed as public domain</a>
+        <button type="button" class="btn btn-small" id="x-go"></button>
+        <div class="status" id="x-status" aria-live="polite"></div>
+      </div>
+      <div class="alert" id="x-alert" role="alert" hidden></div>
+      <div class="grid" id="x-grid"></div>
+      <div class="more-wrap"><button type="button" class="btn" id="x-more" hidden data-t="more">Show more</button></div>
+    </section>
+    <!-- "Search elsewhere": plain links to other sites' search with the same query, or a site's search page,
+         in a new tab.
+         The server doesn't go there; GET /api/elsewhere gives the address list (server/elsewhere.py). -->
+    <p class="elsewhere" id="elsewhere" hidden></p>
+  </section>
+
+  <!-- Archives: Moving Image Archive search (web/archive.js). The search box and grid are as on the home page;
+       the filters are the archive site's three: color, film year, aspect ratio. -->
+  <section id="v-archive" hidden>
+    <div class="toolbar">
+    <form class="search" id="m-form" role="search" autocomplete="off">
+      <div class="field">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+        <input id="m-q" name="q" type="search" maxlength="300" spellcheck="false" enterkeyhint="search" data-t-aria="mia_placeholder">
+        <button type="button" class="icon-btn" id="m-filter-btn" aria-expanded="false" aria-controls="m-filters" data-t-title="filters" data-t-aria="filters">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>
+          <span class="badge" id="m-badge" hidden></span>
+        </button>
+      </div>
+      <div class="filters" id="m-filters" role="group" data-t-aria="filters" hidden>
+        <div class="f-body" id="m-f-body"></div>
+        <div class="f-foot">
+          <button type="button" class="link-btn" id="m-f-reset" data-t="reset">Clear filters</button>
+          <button type="button" class="btn btn-small" id="m-f-close" data-t="done">Done</button>
+        </div>
+      </div>
+    </form>
+    <div class="bar">
+      <div class="status" id="m-status" aria-live="polite"></div>
+      <a class="mia-credit" id="m-credit" target="_blank" rel="noopener noreferrer"><span>Moving Image Archive</span> · <span data-t="mia_rights">listed as public domain</span></a>
+    </div>
+    <p class="searched-as" id="m-searched-as" hidden></p>
+    </div>
+    <div class="active" id="m-active" hidden></div>
+    <div class="alert" id="m-alert" role="alert" hidden></div>
+    <div class="grid" id="m-grid"></div>
+    <div class="more-wrap"><button type="button" class="btn" id="m-more" hidden data-t="more">Show more</button></div>
+  </section>
+
+  <!-- Download: a video downloader by link on top of yt-dlp (web/download.js). A box for one link or many.
+       One gives a card: the video, option tiles, height, section with chapters, folder. Many give rows
+       with a shared option and height, which a row can override. "Convert to" (H.264 or ProRes 422) shows only
+       when "Best quality" needs conversion. Below are the queue and history, at the bottom a line when yt-dlp or ffmpeg is missing. -->
+  <section id="v-download" hidden>
+    <form class="d-form" id="d-form" autocomplete="off" novalidate>
+      <p class="d-claude" id="d-claude" hidden data-t="dl_from_claude">Links from Claude. Press Enter to check them.</p>
+      <div class="field" id="d-url-field">
+        <textarea id="d-url" rows="1" maxlength="200000" spellcheck="false" autocapitalize="off" enterkeyhint="go" data-t-ph="dl_placeholder" data-t-aria="dl_placeholder"></textarea>
+        <button type="button" class="icon-btn" id="d-clear" hidden data-t-title="clear" data-t-aria="clear"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </div>
+      <!-- Rights: one quiet line under the box, always there -->
+      <p class="d-rights" id="d-rights" data-t="dl_rights">Download only videos you have the right to use.</p>
+      <div id="d-wait" hidden><span class="pill"><span class="dot"></span><span data-t="dl_checking">Checking the link…</span></span></div>
+      <div class="alert" id="d-alert" role="alert" hidden></div>
+      <p class="note" id="d-notes" hidden></p>
+      <div class="d-card" id="d-card" hidden>
+        <div class="d-video">
+          <div class="frame d-thumb"><img id="d-thumb" alt="" draggable="false"></div>
+          <div class="d-meta">
+            <h1 id="d-title"></h1>
+            <p class="d-sub" id="d-sub"></p>
+            <p class="note" id="d-note" hidden></p>
+          </div>
+        </div>
+        <div class="d-presets" id="d-presets" role="group" data-t-aria="dl_option"></div>
+        <div class="d-opts" id="d-opts">
+          <div class="d-row" id="d-height-row"><span class="f-label" data-t="dl_height">Height</span><div class="seg" id="d-height" role="group" data-t-aria="dl_height"></div></div>
+          <div class="d-row" id="d-af-row" hidden><span class="f-label" data-t="dl_format">Format</span><div class="seg" id="d-af" role="group" data-t-aria="dl_format"></div></div>
+          <div class="d-row" id="d-conv-row" hidden><span class="f-label" data-t="dl_convert_to">Convert to</span>
+            <div class="d-conv"><div class="seg" id="d-conv" role="group" data-t-aria="dl_convert_to"></div><span class="d-conv-hint" id="d-conv-hint"></span></div>
+          </div>
+          <div class="d-row"><span class="f-label" data-t="dl_section">Section</span>
+            <div class="d-times">
+              <input id="d-from" class="d-time" inputmode="decimal" maxlength="12" spellcheck="false" placeholder="0:00" data-t-aria="dl_from">
+              <span class="faint">–</span>
+              <input id="d-to" class="d-time" inputmode="decimal" maxlength="12" spellcheck="false" data-t-aria="dl_to">
+            </div>
+          </div>
+          <div class="d-row d-row-top" id="d-chapters-row" hidden><span class="f-label" data-t="dl_chapters">Chapters</span><div class="d-chapters-box"></div></div>
+          <div class="d-row" id="d-folder-row"><span class="f-label" data-t="dl_folder">Folder</span>
+            <div class="d-folder">
+              <select id="d-folder" data-t-aria="dl_folder"></select>
+              <button type="button" class="btn btn-small" id="d-choose" data-t="dl_choose">Choose…</button>
+              <span class="faint d-path" id="d-folder-path" hidden></span>
+            </div>
+          </div>
+        </div>
+        <div class="d-go" id="d-go-row">
+          <div class="d-donebox" id="d-done" hidden></div>
+          <button type="submit" class="btn btn-main" id="d-go" data-t="dl_go">Download</button>
+          <span class="note" id="d-est" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="d-card" id="d-batch" hidden>
+        <div class="d-opts" id="d-bopts">
+          <div class="d-row"><span class="f-label" data-t="dl_option">Download option</span><div class="seg" id="d-bpreset" role="group" data-t-aria="dl_option"></div></div>
+          <div class="d-row" id="d-bheight-row"><span class="f-label" data-t="dl_height">Height</span><div class="seg" id="d-bheight" role="group" data-t-aria="dl_height"></div></div>
+          <div class="d-row" id="d-baf-row" hidden><span class="f-label" data-t="dl_format">Format</span><div class="seg" id="d-baf" role="group" data-t-aria="dl_format"></div></div>
+          <div class="d-row" id="d-bconv-row" hidden><span class="f-label" data-t="dl_convert_to">Convert to</span>
+            <div class="d-conv"><div class="seg" id="d-bconv" role="group" data-t-aria="dl_convert_to"></div><span class="d-conv-hint" id="d-bconv-hint"></span></div>
+          </div>
+        </div>
+        <div class="d-rows" id="d-rows" aria-live="polite"></div>
+      </div>
+    </form>
+    <p class="d-hint" id="d-hint" hidden data-t="dl_hint">Paste one link or several, one per line. Your downloads will appear here.</p>
+    <div class="d-list" id="d-list" aria-live="polite"></div>
+    <div class="d-tool" id="d-tool"></div>
+  </section>
+
+  <!-- Settings (web/settings.js): the rows of set-setup are made there -->
+  <section id="v-settings" hidden>
+    <div class="page-head"><h1 data-t="nav_settings">Settings</h1></div>
+    <div class="alert" id="set-alert" role="alert" hidden></div>
+    <div class="set-rows" id="set-rows">
+      <div id="set-setup"></div>
+      <div class="set-row">
+        <div class="set-text"><h2 id="set-version"></h2><p class="faint" data-t="set_update_about">Gets the newest version and restarts Shot Library. The Claude bridge and the After Effects and Premiere Pro extension are updated too, where they are installed.</p></div>
+        <button type="button" class="btn" id="set-update" data-t="set_update">Update</button>
+        <div class="set-new" id="set-new" hidden></div>
+        <p class="note set-note" id="set-update-note" role="status" aria-live="polite" hidden></p>
+      </div>
+      <div class="set-row" id="set-dl" hidden>
+        <div class="set-text"><h2 id="set-dl-version"></h2><p class="faint" id="set-dl-state" hidden></p></div>
+        <button type="button" class="btn" id="set-dl-button" hidden></button>
+        <p class="note set-note" id="set-dl-note" role="status" aria-live="polite" hidden></p>
+        <details class="set-log" id="set-dl-log" hidden><summary data-t="dl_log">Homebrew output</summary><pre id="set-dl-out"></pre></details>
+      </div>
+      <div class="set-row">
+        <div class="set-text"><h2 data-t="set_check_title">Setup</h2><p class="faint" data-t="set_check_about">Checks the folders, the films drive, the models and the Claude bridge.</p></div>
+        <button type="button" class="btn" id="set-check" data-t="set_check">Check</button>
+        <p class="note set-note" id="set-check-note" role="status" aria-live="polite" hidden></p>
+      </div>
+      <div class="set-row">
+        <div class="set-text"><h2 data-t="title">Shot Library</h2><p class="faint" data-t="set_off_about">Works in the background while its icon is in the Dock. Quitting it there (Cmd+Q) turns it off too.</p></div>
+        <button type="button" class="btn" id="set-off" data-t="set_off">Turn off</button>
+        <!-- A download isn't finished, or a shot file or a collection ZIP is being prepared: one question before Turn off
+             stops it (setOff). -->
+        <div class="bh-actions set-ask" id="set-off-ask" hidden>
+          <span class="bh-ask" id="set-off-text"></span>
+          <button type="button" class="btn" id="set-off-yes" data-t="set_off_anyway">Turn off anyway</button>
+          <button type="button" class="btn btn-quiet" id="set-off-no" data-t="cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <p class="set-gone" id="set-gone" role="status" data-t="set_gone" hidden>Shot Library is off. To use it again, open it from the Dock or the Launchers folder.</p>
+  </section>
+
+  <!-- Film gallery -->
+  <section id="v-films" hidden>
+    <div class="page-head">
+      <h1 data-t="nav_films">Films</h1>
+      <span class="label" id="films-count"></span>
+      <input class="films-q" id="films-q" type="search" maxlength="80" spellcheck="false" data-t-ph="films_q" data-t-aria="films_q" hidden>
+    </div>
+    <div class="alert" id="films-alert" role="alert" hidden></div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- Collections: the list -->
+  <section id="v-boards" hidden>
+    <div class="page-head">
+      <h1 data-t="nav_boards">Collections</h1>
+      <span class="label" id="boards-count"></span>
+      <form class="new-board" id="nb-form" autocomplete="off">
+        <input id="nb-name" maxlength="80" spellcheck="false" data-t-ph="board_name_ph" data-t-aria="board_name_ph">
+        <button type="submit" class="btn" data-t="create_board">Create collection</button>
+      </form>
+    </div>
+    <div class="alert" id="boards-alert" role="alert" hidden></div>
+    <div class="gallery" id="boards"></div>
+  </section>
+
+  <!-- A collection: its own address /?collection=<id>, a grid as in the results -->
+  <section id="v-board" hidden>
+    <div class="alert" id="board-alert" role="alert" hidden></div>
+    <div class="board-head" id="b-head">
+      <div class="bh-title">
+        <a class="link-btn" href="/?view=collections" id="b-all"><span aria-hidden="true">←</span> <span data-t="all_boards">All collections</span></a>
+        <h1 id="b-name"></h1>
+        <form class="b-rename" id="b-rename" autocomplete="off" hidden>
+          <input id="b-name-input" maxlength="80" spellcheck="false" data-t-aria="rename">
+          <button type="submit" class="btn btn-small" data-t="save">Save</button>
+          <button type="button" class="link-btn" id="b-rename-cancel" data-t="cancel">Cancel</button>
+        </form>
+        <div class="bh-meta">
+          <span class="label" id="b-meta"></span>
+          <!-- Collection view: a grid or a storyboard (&storyboard=1 in the address). -->
+          <div class="seg b-mode" id="b-mode" role="group" data-t-aria="board_mode">
+            <button type="button" data-m="collection" data-t="mode_collection" aria-pressed="true">Collection</button>
+            <button type="button" data-m="storyboard" data-t="mode_storyboard" aria-pressed="false">Storyboard</button>
+          </div>
+          <div class="seg b-view" id="b-view" role="group" data-t-aria="board_view" hidden>
+            <button type="button" data-v="all" data-t="view_all" aria-pressed="true">All</button>
+            <button type="button" data-v="picked" data-t="view_picked" aria-pressed="false">Picked</button>
+          </div>
+        </div>
+      </div>
+      <div class="bh-actions" id="b-actions">
+        <button type="button" class="btn btn-main" id="b-dl" data-t="download_board">Download collection</button>
+        <button type="button" class="btn" id="b-ae" data-host="ae" data-t="picked_to_ae" data-t-title="picked_to_ae_title" hidden>Picked → AE</button>
+        <button type="button" class="btn" id="b-pr" data-host="pr" data-t="picked_to_pr" data-t-title="picked_to_pr_title" hidden>Picked → PR</button>
+        <button type="button" class="btn btn-main" id="b-svg" data-t="export_figma" hidden>Export for Figma</button>
+        <button type="button" class="btn" id="b-copy" data-t="copy_link">Copy link</button>
+        <button type="button" class="btn btn-quiet" id="b-rename-btn" data-t="rename">Rename</button>
+        <button type="button" class="btn btn-quiet" id="b-delete" data-t="delete_board">Delete collection</button>
+      </div>
+      <div class="bh-actions" id="b-confirm" hidden>
+        <span class="bh-ask" id="b-confirm-text"></span>
+        <button type="button" class="btn" id="b-delete-yes" data-t="delete_yes">Delete</button>
+        <button type="button" class="btn btn-quiet" id="b-delete-no" data-t="cancel">Cancel</button>
+      </div>
+      <div class="note" id="b-note" role="status" aria-live="polite"></div>
+    </div>
+    <div class="grid" id="b-grid"></div>
+    <div class="sb" id="b-story" hidden></div>
+  </section>
+
+  <!-- The shot page: it is also the film page, opened at the first shot -->
+  <section class="shot-page" id="v-shot" hidden>
+    <div class="alert" id="shot-alert" role="alert" hidden></div>
+    <div class="sp-main">
+      <div class="player" id="p-player">
+        <img id="p-poster" alt="">
+        <video id="p-video" muted playsinline preload="auto" aria-hidden="true"></video>
+        <canvas id="p-canvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="p-bar">
+        <span class="tc"><span id="p-pos">00:00:00:00</span> <span class="faint">/</span> <span id="p-len"></span></span>
+        <button type="button" class="link-btn" id="p-play" data-t="pause" data-t-title="player_keys">Pause</button>
+      </div>
+      <p class="p-note faint" id="p-note" role="status" hidden></p>
+      <!-- In and Out: what goes into the file. The player shows exactly this range. -->
+      <div class="trim" id="trim">
+        <div class="trim-track" id="t-track" aria-hidden="true">
+          <span class="t-shot" id="t-shot"></span><span class="t-sel" id="t-sel"></span><span class="t-at" id="t-at" hidden></span><span class="t-head" id="t-head"></span>
+        </div>
+        <div class="trim-row">
+          <div class="trim-edge" data-edge="start">
+            <span class="label" data-t="tc_in">In</span>
+            <button type="button" class="btn btn-small" data-d="-s" data-t="minus_s" data-t-title="start_earlier_s">−1 s</button>
+            <button type="button" class="btn btn-small" data-d="-f" data-t="minus_f" data-t-title="start_earlier_f">−1 frame</button>
+            <span class="tc" id="t-in"></span>
+            <button type="button" class="btn btn-small" data-d="+f" data-t="plus_f" data-t-title="start_later_f">+1 frame</button>
+            <button type="button" class="btn btn-small" data-d="+s" data-t="plus_s" data-t-title="start_later_s">+1 s</button>
+            <span class="t-shift" id="t-in-shift"></span>
+          </div>
+          <div class="trim-edge" data-edge="end">
+            <span class="label" data-t="tc_out">Out</span>
+            <button type="button" class="btn btn-small" data-d="-s" data-t="minus_s" data-t-title="end_earlier_s">−1 s</button>
+            <button type="button" class="btn btn-small" data-d="-f" data-t="minus_f" data-t-title="end_earlier_f">−1 frame</button>
+            <span class="tc" id="t-out"></span>
+            <button type="button" class="btn btn-small" data-d="+f" data-t="plus_f" data-t-title="end_later_f">+1 frame</button>
+            <button type="button" class="btn btn-small" data-d="+s" data-t="plus_s" data-t-title="end_later_s">+1 s</button>
+            <span class="t-shift" id="t-out-shift"></span>
+          </div>
+          <button type="button" class="link-btn" id="t-reset" data-t="edit_reset" hidden>Reset In and Out</button>
+        </div>
+      </div>
+      <div class="strip-head">
+        <span class="label" data-t="film_strip">Film strip</span>
+        <span class="label" id="strip-count"></span>
+      </div>
+      <div class="strip" id="strip" tabindex="-1"></div>
+      <div class="sel-line">
+        <span class="label" id="sel-info" data-t="sel_hint">Shift-click the film strip to select a run of shots</span>
+        <button type="button" class="link-btn" id="sel-clear" data-t="sel_clear" hidden>Clear selection</button>
+      </div>
+      <!-- What is said during the shot (pipeline speech), filled by renderSaid: a click on a phrase sets In and Out.
+           Under the strip, so that the strip stays in its place from shot to shot. -->
+      <div class="said" id="s-said" hidden></div>
+    </div>
+
+    <aside class="sp-side">
+      <div class="ctx" id="ctx" hidden>
+        <button type="button" class="link-btn" id="ctx-back"><span aria-hidden="true">←</span> <span id="ctx-back-text" data-t="back_to_results">Back to results</span></button>
+        <span class="ctx-nav" id="ctx-nav">
+          <button type="button" class="icon-btn small" id="ctx-prev" data-t-title="prev_result" data-t-aria="prev_result">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+          <span class="label" id="ctx-pos"></span>
+          <button type="button" class="icon-btn small" id="ctx-next" data-t-title="next_result" data-t-aria="next_result">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        </span>
+      </div>
+      <h1 id="s-title"></h1>
+      <!-- What the shot shows in one line (pipeline captions): text only, filled by renderShot. -->
+      <p class="shot-line" id="s-line" hidden></p>
+
+      <div class="download">
+        <div class="dl-row">
+          <button type="button" class="btn btn-main" id="s-dl" data-t="download">Download shot</button>
+          <button type="button" class="btn host-btn" id="s-ae" data-host="ae" data-t-title="to_ae" data-t-aria="to_ae" hidden>AE</button>
+          <button type="button" class="btn host-btn" id="s-pr" data-host="pr" data-t-title="to_pr" data-t-aria="to_pr" hidden>PR</button>
+        </div>
+        <div class="opts">
+          <label class="check"><input type="checkbox" id="s-mute"> <span data-t="no_sound">no sound</span></label>
+          <label class="check"><input type="checkbox" id="s-margin"> <span id="s-margin-text">with 1 s handles</span></label>
+          <label class="check"><input type="checkbox" id="s-fast"> <span data-t="fast">fast, no re-encoding</span></label>
+        </div>
+        <div class="note" id="s-dl-note" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="board-box">
+        <button type="button" class="btn" id="s-board" aria-haspopup="dialog" aria-expanded="false" data-t="to_board">Add to collection</button>
+        <div class="note" id="s-board-note" hidden></div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="s-similar" data-t="similar">Similar</button>
+        <button type="button" class="btn btn-quiet" id="s-hide" data-t="hide">Hide shot</button>
+      </div>
+      <div class="note" id="s-hide-note" data-t="hide_hint">Hides the shot from results and the film strip. Use it when a shot has a cut inside or a bit of the next shot.</div>
+
+      <dl class="facts" id="s-film"></dl>
+      <dl class="facts" id="s-shot"></dl>
+      <div class="dialog-note" id="s-attrs" hidden></div>
+    </aside>
+  </section>
+</main>
+
+<!-- The "Add to collection" menu: from the shot page and from thumbnails in the results -->
+<div class="menu" id="bmenu" role="dialog" data-t-aria="to_board" hidden>
+  <div class="label" data-t="to_board">Add to collection</div>
+  <div class="note" id="bm-what"></div>
+  <div class="menu-list" id="bm-list"></div>
+  <form class="menu-new" id="bm-form" autocomplete="off">
+    <input id="bm-name" maxlength="80" spellcheck="false" data-t-ph="new_board_ph" data-t-aria="new_board_ph">
+    <button type="submit" class="btn btn-small" data-t="create">Create</button>
+  </form>
+  <div class="note" id="bm-note" role="status" aria-live="polite"></div>
+</div>
+
+</body>
+</html>
