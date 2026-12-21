@@ -185,7 +185,7 @@ Don't change the code of the copy you use: the change gets in the way of updates
 
 Press Check in the Settings tab, or run `uv run python -m tools.doctor` if Shot Library doesn't start. It goes through the whole setup and says what to fix. Other things to try:
 
-- If Shot Library doesn't start after an update, run `uv run python -m tools.launcher update` in its folder: that brings the fix if one is out. If not, go back to the version you had, for example with `git checkout v1.0.0`, then `uv sync --locked`. Once the fix is out, run `git switch main`, then the same update command.
+- If Shot Library doesn't start after an update, run `uv run python -m tools.launcher update` in its folder: that brings the fix if one is out. If not, go back to the version you had before the update: `git checkout HEAD@{1}`, then `uv sync --locked`. Once the fix is out, run `git switch main`, then the same update command.
 - If YouTube or another site stopped downloading, press Check for updates next to the downloader in the Settings tab, then Update. If the message says the site refused access (error 403), an update may not help: some sites block download programs.
 - If a program seems to hang, a firewall such as LuLu is probably waiting for your answer. After `brew upgrade` it asks again, since the updated ffmpeg is a new program to it: without an answer, frames and parts of online videos stop coming.
 - If a message isn't clear, look it up in [What the messages mean](docs/disk-and-start.md#6-what-the-messages-mean).

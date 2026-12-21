@@ -1,6 +1,6 @@
 # Changelog
 
-Release notes for every version are on the Releases page of this repository.
+What changed in each version, newest first.
 
 ## 1.0.0
 

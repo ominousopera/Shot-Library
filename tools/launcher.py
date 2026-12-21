@@ -870,7 +870,7 @@ ZIP_COPY = ("This copy was downloaded as a ZIP, so it can't get new versions by 
 OTHER_REPO = (f"No new version was looked for: new versions come from {PUBLIC_REPO}, and this folder isn't linked to "
               "it. Shot Library was restarted.")
 NOT_DOWNLOADED = "The new version didn't download: "
-# After git checkout <tag> (GUIDE.md, If something breaks) the folder is on no branch, and git pull refuses.
+# After git checkout HEAD@{1} (GUIDE.md, If something breaks) the folder is on no branch, and git pull refuses.
 DETACHED = (f"{NOT_DOWNLOADED}this folder is set to an older version. To return to the newest, run in this folder: "
             "git switch main. Then update again. Nothing was changed.")
 
