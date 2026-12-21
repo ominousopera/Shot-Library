@@ -1,10 +1,10 @@
 # The Claude bridge
 
-The bridge connects Claude to your Shot Library. You give Claude a script, it fills a collection with shots for every line, and you choose in the browser. A long script is split into parts of up to 15 lines, each with its own collection.
+The bridge connects Claude to your Shot Library. You give Claude a script, it fills a collection with shots for every line, and you choose in the browser. Claude splits a long script into parts of up to 15 lines, each with its own collection.
 
 ## Install
 
-You need the Claude app for Mac or Claude Code with a paid Claude plan, Node 22 or newer, and the Shot Library service started at least once.
+You need a paid Claude plan, the Claude app for Mac or Claude Code, Node 22 or newer, and the Shot Library service started at least once.
 
 Claude sets the bridge up as the last step of the [install](../README.md#install). To do it yourself:
 

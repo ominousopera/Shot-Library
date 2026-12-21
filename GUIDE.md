@@ -13,7 +13,7 @@ What the [README](README.md) leaves out. A film here is any video in your films 
 
 - Memory: 16 GB or more. Processing takes up to about 12 GB, the service about 1.5 GB.
 - Disk: 8.1 GB for the models (about 11 GB free while they install), 1.6 GB for Python packages, about 6 MB per minute of video for the library and up to 20 GB for the cache of downloaded shots. Processing also keeps 30 GB free and stops below that.
-- Time: about 15 to 30 minutes per hour of video on a fast recent MacBook Pro (short clips take longer), longer on slower Macs.
+- Time: about 15 to 30 minutes per hour of video on a recent high-end MacBook Pro (short clips take longer), longer on slower Macs.
 
 A firewall such as LuLu asks the first time each program goes online. Until you answer, the program waits and seems to hang.
 
@@ -45,7 +45,7 @@ Do this before you install the models, and only Base is downloaded (1.5 GB). On 
 
 ## Speech (optional)
 
-Search for words people say in your films and cut the phrase with its sound. Recognition runs on your Mac and takes about 2 minutes per hour of video on a fast recent MacBook Pro. Connect the films drive and press Recognize in the Settings tab, or in Terminal:
+Search for words people say in your films and cut the phrase with its sound. Recognition runs on your Mac and takes about 2 minutes per hour of video on a recent high-end MacBook Pro. Connect the films drive and press Recognize in the Settings tab, or in Terminal:
 
 ```bash
 brew install whisper-cpp
