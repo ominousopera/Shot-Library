@@ -50,6 +50,16 @@ Claude on its own finds links across the web, and for a few clips that may be al
 
 Shot Library never changes your original files.
 
+## Whose footage is it?
+
+Shot Library helps you find footage. Checking that you may use it is up to you.
+
+- In a finished video, use what you shot, stock you have a license for, and archive films whose page says they are free to use.
+- Videos on YouTube and Vimeo belong to their authors. Treat what Claude finds there as references, and get permission before you use one, unless its page gives a license. Both sites' terms also limit downloading.
+- Claude downloads a video only after your yes. The downloader doesn't get around copy protection (DRM).
+
+What each source lets you do: [Where to find footage](GUIDE.md#where-to-find-footage).
+
 ## What it does
 
 The screenshots show a small demo library of public-domain films. The interface calls every video a film.
@@ -91,7 +101,7 @@ The screenshots show a small demo library of public-domain films. The interface 
 
 ### Archives and Download
 
-**Archives** searches Moving Image Archive on its own. **Download** takes links from YouTube, Vimeo, archive.org and other sites and saves them for editing. Download only what you have the right to use.
+**Archives** searches Moving Image Archive on its own. **Download** takes links from YouTube, Vimeo, archive.org and other sites and saves them for editing. Download only what you [have the right to use](#whose-footage-is-it).
 
 Download shot and Download collection save to your browser's Downloads folder, shots Claude saves go to `~/Movies/Shot Library`, and the Download tab saves to the folder you choose there the first time. The User guide lists [where to find footage](GUIDE.md#where-to-find-footage) and what each place lets you do with it.
 
@@ -146,7 +156,7 @@ You can turn most of these off in `settings.local.toml`. The full list with ever
 - Cutting into shots misses some dissolves, and a long raw take stays one shot: move In and Out to take part of it.
 - A downloaded shot is at most 5 minutes long, and a collection ZIP at most 30 minutes.
 - It hasn't been tested on a Mac with 16 GB. On a Mac with 36 GB, processing peaked at about 11.8 GB, so close other apps while it runs.
-- A site can refuse the downloader with error 403, and updating yt-dlp doesn't always help. Vimeo does this often, so save those videos by hand if you have the right to use them.
+- A site can refuse the downloader with error 403, and updating yt-dlp doesn't always help. Vimeo does this often.
 - The service has no sign-in. While it runs, any app or user account on this Mac can open its page.
 - Collections are kept only on your Mac, so [back up the library](docs/disk-and-start.md#5-back-up-restore-and-clear-the-library) now and then.
 
