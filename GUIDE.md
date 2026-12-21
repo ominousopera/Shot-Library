@@ -135,9 +135,16 @@ In the logo file, convert text to outlines first.
   <img src="docs/images/download.webp" alt="The Download tab: the box for links and the line about rights" width="100%">
 </p>
 
-Choose For editing (H.264 in MP4), Best quality or Audio only, and a section if you need only part of the video.
+The tab saves your own uploads, videos you have permission to use and films from free archives. Choose For editing (H.264 in MP4) or Best quality, and a section if you need only part of the video.
 
 Videos with copy protection (DRM) can't be downloaded. The downloader signs in only to Vimeo, if you've set [your Vimeo cookie](SECURITY.md#what-goes-online), so private, members-only and age-restricted videos on other sites don't download.
+
+If you don't need the tab, add this to `settings.local.toml`, then quit Shot Library and open it again:
+
+```toml
+[downloader]
+enabled = false
+```
 
 ## Where to find footage
 

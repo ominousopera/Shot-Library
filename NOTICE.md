@@ -20,6 +20,10 @@ Shot Library is an independent project. It is not affiliated with, sponsored or 
 - License: MIT. The text is in `pipeline/weights/LICENSE.txt` and below.
 - `pipeline/transnet.py` and `pipeline/transnet_onnx.py` were written from the paper and the authors' MIT-licensed code without copying it. They are part of Shot Library, under the GPL.
 
+### Pictures in `docs/images`
+
+The screenshots show Shot Library with films from the Internet Archive: old films from the Prelinger Archives and NASA footage, each listed on its page as public domain or CC0. The GPL doesn't cover the film frames. The chat with Claude is an example made for the README.
+
 ## Installed during setup, not in this repository
 
 Shot Library doesn't redistribute these. Setup gets each one from its publisher.

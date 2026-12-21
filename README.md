@@ -97,11 +97,13 @@ The screenshots show a small demo library of public-domain films. The interface 
 
 ### After Effects and Premiere Pro
 
-**AE** and **PR** put a shot, a video or a photo at the playhead of the open composition or sequence. **Picked → AE / PR** does it for all the picked cards, one after another. The file is saved next to your project. In Premiere Pro only the picture is placed, without the sound.
+**AE** and **PR** put a shot, a video or a photo at the playhead of the open composition or sequence. **Picked → AE / PR** does it for all the picked cards, one after another. The file is saved next to your project. In Premiere Pro only the picture is placed, without the sound. A YouTube or Vimeo video placed this way is for the rough cut: [get permission](#what-you-may-use-in-a-video) before it stays in the finished one.
 
 ### Archives and Download
 
-**Archives** searches Moving Image Archive on its own. **Download** takes links from YouTube, Vimeo, archive.org and other sites and saves them for editing. Download only what you [have the right to use](#what-you-may-use-in-a-video).
+**Archives** searches Moving Image Archive on its own.
+
+**Download** is optional, and the rest works without it. It's for your own uploads, videos you have permission to use and films from free archives: paste links from YouTube, Vimeo, archive.org or another site. It doesn't check rights, so download only what you [have the right to use](#what-you-may-use-in-a-video). You can [turn the tab off](GUIDE.md#download).
 
 Download shot and Download collection save to your browser's Downloads folder, shots Claude saves go to `~/Movies/Shot Library`, and the Download tab saves to the folder you choose there the first time. The User guide lists [where to find footage](GUIDE.md#where-to-find-footage) and what each place lets you do with it.
 
@@ -227,7 +229,7 @@ Shot Library is licensed under GPL-3.0-or-later; see [`LICENSE`](LICENSE). Copyr
 
 Shot Library is an independent project. It is not affiliated with, sponsored or endorsed by Adobe, Anthropic, Google, YouTube, Vimeo or any other company or site named in this repository. Their names and trademarks belong to their holders.
 
-If you run a site Shot Library works with, or hold the rights to something in this repository, open an issue and we will answer.
+If you run a site Shot Library works with, or hold the rights to something in this repository, open an issue or write to nk909@duck.com, and I will answer.
 
 Built with the help of Claude Code.
 

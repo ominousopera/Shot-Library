@@ -54,6 +54,8 @@ You can also just ask: "find a crowd in the subway, timelapse, in my library".
 
 Picks go into the collection, long videos open at the right second, and nothing downloads until you ask.
 
+YouTube's terms limit automated tools. The service searches YouTube without signing in, so your account isn't involved.
+
 Vimeo shows some videos only after a sign-in. To let Claude see frames from them, run `uv run python -m tools.vimeo_cookie set` in Terminal and paste your own Vimeo cookie. The service sends it only to Vimeo. Vimeo can still refuse the service with error 403, and then Claude gets no frames from the video. Vimeo's terms limit automated tools, so setting the cookie is your call.
 
 Claude leaves out videos with subtitles, a large watermark or a timecode over the picture, previews from stock channels, compilations and AI-generated videos. A small logo in the corner doesn't rule a video out.
