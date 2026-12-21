@@ -39,6 +39,9 @@ $.global.ShotLibraryHost = (function () {
     var BY_NAME = 1;
     var OWN_END = 1;                 // s: how far a master's out point may sit before the service's length and still be its end
     var STILL = 5;                   // s a photo is counted for when Premiere gives no length for it
+    // s added to a subclip's edges: Premiere takes the media frame a time falls in, and a time rounded a hair below
+    // a frame's start would give the frame before it. Far shorter than a frame, so a time inside a frame stays in it.
+    var INSIDE = 0.0005;
 
     function hex4(n) {
         var h = n.toString(16);
@@ -228,7 +231,7 @@ $.global.ShotLibraryHost = (function () {
         var name = item.name + " [" + span[0].toFixed(2) + "-" + span[1].toFixed(2) + "]";
         var key = "s:" + mediaPath(item) + "|" + name;
         if (!have[key]) {
-            var made = item.createSubClip(name, time(span[0]), time(span[1]), 0, 1, 0);
+            var made = item.createSubClip(name, time(span[0] + INSIDE), time(span[1] + INSIDE), 0, 1, 0);
             if (made) {
                 have[key] = made;
                 var home = master.bin;

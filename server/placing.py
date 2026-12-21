@@ -327,7 +327,7 @@ class Placer:
         kept = keep(path, folder or self.folder(), name)
         duration = float(out["duration"])
         trim = head > 0.0005 or tail > 0.0005
-        return Clip(kept, round(head, 4) if trim else None, round(duration - tail, 4) if trim else None, duration), name
+        return Clip(kept, head if trim else None, duration - tail if trim else None, duration), name
 
     # --- external items ---------------------------------------------------------------------------
 

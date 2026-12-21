@@ -84,7 +84,7 @@ MESSAGES: dict[str, str] = {
     "vimeo_busy": "That's a lot of Vimeo videos in a minute. Wait {seconds} s and add it again.",
     # Frames of a Vimeo video for the Claude bridge (server/frames.py): the page does not show them.
     "vimeo_frames_closed": "Vimeo doesn't show this video's frames: it is private, needs a password, plays only on certain sites, or was removed.",
-    "vimeo_frames_signin": "Vimeo shows this video's frames to yt-dlp only after a sign-in. To let Shot Library sign in to Vimeo as you, set your Vimeo cookie in Terminal with uv run python -m tools.vimeo_cookie set. Until then, pick the video by its title, author and cover.",
+    "vimeo_frames_signin": "Vimeo shows this video's frames to yt-dlp only after a sign-in. Until then, pick the video by its title, author and cover. Shot Library can sign in to Vimeo as you, with your Vimeo cookie. Vimeo's terms limit automated tools, so that is your call: run uv run python -m tools.vimeo_cookie set in Terminal.",
     "vimeo_frames_cookie_expired": "Vimeo still asks for a sign-in for this video with your Vimeo cookie: you may have signed out of Vimeo, or the cookie expired. Set it again in Terminal with uv run python -m tools.vimeo_cookie set.",
     "vimeo_frames_drm": "Vimeo protects this video from copying (DRM), so Shot Library can't take its frames or download it.",
     "vimeo_frames_not_found": "Vimeo has no public video with this number. Check the link.",
@@ -207,7 +207,7 @@ MESSAGES: dict[str, str] = {
     "dl_local_link": "This link points to this computer or your local network. The downloader only takes links to sites on the internet.",
     "dl_unsupported": "yt-dlp can't download from this site. Try the link to the video page itself.",
     "dl_unavailable": "The video isn't available: it was removed, made private, or needs a sign-in. The downloader doesn't sign in to sites.",
-    "dl_vimeo_signin": "Vimeo gives this video to yt-dlp only after a sign-in. To let the downloader sign in to Vimeo as you, set your Vimeo cookie in Terminal with uv run python -m tools.vimeo_cookie set, then try again. If the author allows downloads, the video's page on vimeo.com also has a Download button.",
+    "dl_vimeo_signin": "Vimeo gives this video to yt-dlp only after a sign-in. If the author allows downloads, the video's page on vimeo.com has a Download button. The downloader can also sign in to Vimeo as you, with your Vimeo cookie. Vimeo's terms limit automated tools, so that is your call: run uv run python -m tools.vimeo_cookie set in Terminal, then try again.",
     "dl_vimeo_signin_link": "Vimeo gives this video only after a sign-in, and the downloader signs in with your Vimeo cookie only through the video's own link. Paste its vimeo.com/<number> link instead.",
     "dl_vimeo_cookie_expired": "Vimeo still asks for a sign-in for this video with your Vimeo cookie: you may have signed out of Vimeo, or the cookie expired. Set it again in Terminal with uv run python -m tools.vimeo_cookie set, then try again.",
     "dl_forbidden": "The site refused access (error 403). Some sites block download programs, and some pages open only in a browser. Check that the link opens a video page in your browser, or try again later.",

@@ -125,9 +125,10 @@ def undo_name(label: str) -> str:
 
 def job_body(clips: list[Clip], bin_path: list[str], label: str, project: str | None = None) -> dict:
     """What the extension gets: plain JSON values only. Finite numbers only: NaN is not JSON. project: the project
-    file the files were saved next to; the extension places nothing when another project is open by then."""
+    file the files were saved next to; the extension places nothing when another project is open by then. Times keep
+    nine digits: at 23.976 fps a frame starts at 1.001, 1.042708333 s, and After Effects sets the next clip by them."""
     def num(x):
-        return round(float(x), 4) if isinstance(x, (int, float)) and x == x and abs(x) != float("inf") else None
+        return round(float(x), 9) if isinstance(x, (int, float)) and x == x and abs(x) != float("inf") else None
 
     def extra(c: Clip) -> dict:
         if not c.still:

@@ -195,7 +195,10 @@ $.global.ShotLibraryHost = (function () {
             var trimmed = !still && typeof clip.inPoint === "number" && typeof clip.outPoint === "number" && clip.outPoint > clip.inPoint;
             var layer = comp.layers.add(items[c]);
             layer.startTime = t - (trimmed ? clip.inPoint : 0);
-            var length = trimmed ? clip.outPoint - clip.inPoint : still ? layer.outPoint - layer.inPoint : items[c].duration;
+            // ExtendScript reads a ? b : c ? d : e as (a ? b : c) ? d : e, so conditions are never chained.
+            var length = items[c].duration;
+            if (trimmed) { length = clip.outPoint - clip.inPoint; }
+            if (still) { length = layer.outPoint - layer.inPoint; }
             if (trimmed) {
                 layer.inPoint = t;
                 layer.outPoint = t + length;

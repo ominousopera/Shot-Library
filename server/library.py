@@ -1223,7 +1223,7 @@ class Library:
         else:
             head = slot_time(film, shot, mlo) - out["start"]
             tail = out["end"] - slot_time(film, shot, mhi)
-        return out, round(max(0.0, head), 4), round(max(0.0, tail), 4)
+        return out, max(0.0, head), max(0.0, tail)
 
     def _export(self, shot_id: str, mode: str, audio: bool, margin: bool | None, start: int, end: int,
                 to: str | None) -> tuple[dict, Film, Shot]:
