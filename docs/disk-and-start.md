@@ -1,6 +1,6 @@
 # External drive, the Shot Library program and backups
 
-You can keep your films on an external drive. The data folder (`data_dir` in `settings.local.toml`: index, thumbnails, proxies, collections) stays on the Mac, so search, thumbnails and collections work without the drive. You need the drive to download a shot and to process new films.
+You can keep your films on an external drive. The data folder (`data_dir` in `settings.local.toml`: index, thumbnails, proxies, collections) stays on the Mac, so search, thumbnails and collections work without the drive. You need the drive to download a shot, process new films or recognize speech.
 
 [Prepare the drive](#1-prepare-the-drive) · [Test it](#2-test-the-drive) · [Copy the films](#3-copy-the-films) · [Start, stop, update](#4-start-stop-and-update-without-terminal) · [Backup](#5-back-up-restore-and-clear-the-library) · [Messages](#6-what-the-messages-mean) · [Check](#7-shot-library-check)
 
@@ -148,6 +148,6 @@ If the service doesn't start, the reason is in the newest `launcher-*.log` in th
 uv run python -m tools.doctor
 ```
 
-Run it when something doesn't work or after setting up a new Mac. It checks the tools (uv 0.14.0 or newer among them), the settings, the models, the index, the films folder, the service, free space, the After Effects and Premiere Pro panels and the Claude bridge, and says what to do about each problem. It only reads, and goes nowhere online.
+Run it when something doesn't work or after setting up a new Mac. It checks the tools (uv 0.14.0 or newer among them), the settings, the models, the index, the films folder, the service, free space, the After Effects and Premiere Pro panels and the Claude bridge, and says what to do about each problem. It changes nothing except its own log in the data folder, and goes nowhere online.
 
 macOS gives access to the drive to each app separately, so Terminal may read it while the service can't. The check looks at both. A disconnected drive is only a warning.

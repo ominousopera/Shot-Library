@@ -13,7 +13,7 @@ What the [README](README.md) leaves out. A film here is any video in your films 
 
 - Memory: 16 GB or more. Processing takes up to about 12 GB, the service about 1.5 GB.
 - Disk: 8.1 GB for the models (about 11 GB free while they install), 1.6 GB for Python packages, about 6 MB per minute of video for the library and up to 20 GB for the cache of downloaded shots. Processing also keeps 30 GB free and stops below that.
-- Time: about 15 to 30 minutes per hour of video on a recent MacBook Pro (short clips take longer), longer on slower Macs.
+- Time: about 15 to 30 minutes per hour of video on a fast recent MacBook Pro (short clips take longer), longer on slower Macs.
 
 A firewall such as LuLu asks the first time each program goes online. Until you answer, the program waits and seems to hang.
 
@@ -45,7 +45,7 @@ Do this before you install the models, and only Base is downloaded (1.5 GB). On 
 
 ## Speech (optional)
 
-Search for words people say in your films and cut the phrase with its sound. Recognition runs on your Mac and takes about 2 minutes per hour of video on a recent MacBook Pro. Connect the films drive and press Recognize in the Settings tab, or in Terminal:
+Search for words people say in your films and cut the phrase with its sound. Recognition runs on your Mac and takes about 2 minutes per hour of video on a fast recent MacBook Pro. Connect the films drive and press Recognize in the Settings tab, or in Terminal:
 
 ```bash
 brew install whisper-cpp
@@ -146,7 +146,7 @@ What you may do with a find depends on who owns it. Shot Library doesn't check t
 | Where | Good for | Using it in your video |
 |---|---|---|
 | Your own shoots | Raw takes, interviews, B-roll | It's yours. For a client's material, your contract decides |
-| [Moving Image Archive](https://movingimagearchive.com) | Old US films already cut into shots, in the Archives tab | The archive lists them as public domain |
+| [Moving Image Archive](https://movingimagearchive.com) | Old films, mostly from the US, already cut into shots, in the Archives tab | The archive lists them as public domain |
 | [Internet Archive](https://archive.org), with the [Prelinger Archives](https://archive.org/details/prelinger) | Old ads, industrial, educational and amateur films | Each item's page states its rights |
 | [NASA Image and Video Library](https://images.nasa.gov) | Space, rockets, aviation and views from orbit | Generally not copyrighted in the US, but NASA's logo has rules of its own |
 | [Wikimedia Commons](https://commons.wikimedia.org) | Photos and some video | Each file names its license. Some ask for credit |
@@ -179,7 +179,7 @@ Don't change the code of the copy you use: the change gets in the way of updates
 Press Check in the Settings tab, or run `uv run python -m tools.doctor` if Shot Library doesn't start. It goes through the whole setup and says what to fix. Other things to try:
 
 - If Shot Library doesn't start after an update, run `uv run python -m tools.launcher update` in its folder: that brings the fix if one is out. If not, go back to the version you had, for example with `git checkout v1.0.0`, then `uv sync --locked`. Once the fix is out, run `git switch main`, then the same update command.
-- If YouTube or another site stopped downloading, press Check for updates next to the downloader in the Settings tab, then Update.
+- If YouTube or another site stopped downloading, press Check for updates next to the downloader in the Settings tab, then Update. If the message says the site refused access (error 403), an update may not help: some sites block download programs.
 - If a program seems to hang, a firewall such as LuLu is probably waiting for your answer. After `brew upgrade` it asks again, since the updated ffmpeg is a new program to it: without an answer, frames and parts of online videos stop coming.
 - If a message isn't clear, look it up in [What the messages mean](docs/disk-and-start.md#6-what-the-messages-mean).
 

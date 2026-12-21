@@ -1,10 +1,10 @@
 # The Claude bridge
 
-The bridge connects Claude to your Shot Library. You give Claude a script, it fills a collection with shots for every line, and you choose in the browser.
+The bridge connects Claude to your Shot Library. You give Claude a script, it fills a collection with shots for every line, and you choose in the browser. A long script is split into parts of up to 15 lines, each with its own collection.
 
 ## Install
 
-You need the Claude app for Mac or Claude Code, Node 22 or newer, and the Shot Library service started at least once.
+You need the Claude app for Mac or Claude Code with a paid Claude plan, Node 22 or newer, and the Shot Library service started at least once.
 
 Claude sets the bridge up as the last step of the [install](../README.md#install). To do it yourself:
 
@@ -43,7 +43,7 @@ You can also just ask: "find a crowd in the subway, timelapse, in my library".
 | Where | Good for | How Claude searches it |
 |---|---|---|
 | Your library | Everything you have processed | By what's in the picture |
-| Moving Image Archive | US footage from before the 1980s, already cut into shots | By what's in the picture, through the service |
+| Moving Image Archive | Old footage, mostly from the US and from before the 1980s, already cut into shots | By what's in the picture, through the service |
 | Internet Archive | Old ads, home movies, industrial films, recorded TV | By the words on a film's page, then by frames from inside the film |
 | NASA | Space, rockets, aircraft, labs and views from orbit, in video and photos | By the words on an item's page, then by frames from inside the video |
 | Wikimedia Commons and other photo archives | Photos and documents | Commons through the service, the rest by web search |
@@ -54,7 +54,7 @@ You can also just ask: "find a crowd in the subway, timelapse, in my library".
 
 Picks go into the collection, long videos open at the right second, and nothing downloads until you ask.
 
-Vimeo shows some videos only after a sign-in. To let Claude see frames from them, run `uv run python -m tools.vimeo_cookie set` in Terminal and paste your own Vimeo cookie. The service sends it only to Vimeo. Vimeo's terms limit automated tools, so setting the cookie is your call.
+Vimeo shows some videos only after a sign-in. To let Claude see frames from them, run `uv run python -m tools.vimeo_cookie set` in Terminal and paste your own Vimeo cookie. The service sends it only to Vimeo. Vimeo can still refuse the service with error 403, and then Claude gets no frames from the video. Vimeo's terms limit automated tools, so setting the cookie is your call.
 
 Claude leaves out videos with subtitles, a large watermark or a timecode over the picture, previews from stock channels, compilations and AI-generated videos. A small logo in the corner doesn't rule a video out.
 

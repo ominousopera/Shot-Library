@@ -99,6 +99,7 @@ Download shot and Download collection save to your browser's Downloads folder, s
 
 <p align="center">
   <img src="docs/images/claude-chat.webp" alt="An example chat with Claude: a five-line script goes in, Claude looks through twelve numbered shots of hands at work and answers with a collection of 22 shots" width="100%">
+  <br><sub>An example chat</sub>
 </p>
 
 - Type `/shot-library-picker` in the Code tab of the Claude app, or paste the script into a chat. Claude reads all of it, looks through sheets of numbered frames and sends you a link to the collection.
@@ -111,7 +112,7 @@ Two more models can run on your Mac. [Speech](GUIDE.md#speech-optional) finds a 
 
 ## Install
 
-You need the Claude app and a Mac with Apple silicon, macOS 15 or newer and 16 GB of memory. The AE and PR buttons need After Effects and Premiere Pro 2025 (version 25.0) or newer.
+You need the Claude app with a paid plan, because the free plan doesn't include the Code tab, and a Mac with Apple silicon, macOS 15 or newer and 16 GB of memory. The AE and PR buttons need After Effects and Premiere Pro 2025 (version 25.0) or newer.
 
 1. In your home folder, make a folder for the program, for example `Projects`. macOS guards Documents, Desktop and Downloads, so don't put it there.
 2. Open that folder in the Code tab of the Claude app and send this message:
@@ -122,7 +123,7 @@ You need the Claude app and a Mac with Apple silicon, macOS 15 or newer and 16 G
 
 Claude downloads this repository, reads its instructions and goes through the setup with you. It asks before every install and before large downloads.
 
-The models are a 6.1 GB download. Processing takes about 15 to 30 minutes per hour of video on a recent MacBook Pro (short clips take longer) and keeps 30 GB of the disk free. Exact numbers: [What your Mac needs](GUIDE.md#what-your-mac-needs).
+The models are a 6.1 GB download. Processing takes about 15 to 30 minutes per hour of video on a fast recent MacBook Pro (short clips and slower Macs take longer) and keeps 30 GB of the disk free. Exact numbers: [What your Mac needs](GUIDE.md#what-your-mac-needs).
 
 Later, open the `shot-library` folder in the Code tab and ask for what you need: "process my new films", "move the films to an external drive", "update Shot Library".
 
@@ -145,6 +146,7 @@ You can turn most of these off in `settings.local.toml`. The full list with ever
 - Cutting into shots misses some dissolves, and a long raw take stays one shot: move In and Out to take part of it.
 - A downloaded shot is at most 5 minutes long, and a collection ZIP at most 30 minutes.
 - It hasn't been tested on a Mac with 16 GB. On a Mac with 36 GB, processing peaked at about 11.8 GB, so close other apps while it runs.
+- A site can refuse the downloader with error 403, and updating yt-dlp doesn't always help. Vimeo does this often, so save those videos by hand if you have the right to use them.
 - The service has no sign-in. While it runs, any app or user account on this Mac can open its page.
 - Collections are kept only on your Mac, so [back up the library](docs/disk-and-start.md#5-back-up-restore-and-clear-the-library) now and then.
 
@@ -155,7 +157,7 @@ A few smaller ones are in the [guide](GUIDE.md#limits).
 <details>
 <summary><b>Does it come with footage?</b></summary>
 
-No. The library is made from your own videos. Before you process any, you can already search the archives and YouTube.
+No. The library is made from your own videos. Before you process any, you can already search the archives and, with Claude, YouTube.
 </details>
 
 <details>
